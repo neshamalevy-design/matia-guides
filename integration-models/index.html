@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מפת הדגמים – השתלבות</title>
+<meta name="description" content="27 דגמים של השתלבות בגן, בבית הספר ובקהילה, לפי מטרה ומקום">
+<meta property="og:title" content="דגמים של השתלבות">
+<meta property="og:description" content="27 דגמים בגן, בבית הספר ובקהילה: חיפוש, סינון ופתיחה בלחיצה">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef1f3; --card:#fff; --ink:#22303a; --soft:#5a6872; --line:#d5dce1;
+  --shadow:0 1px 2px rgba(34,48,58,.08),0 6px 18px rgba(34,48,58,.08);
+}
+[data-goal=whole]{--c:#1f5f78;--t:#e3eff4}
+[data-goal=shared]{--c:#a4530f;--t:#fbeddf}
+[data-goal=personal]{--c:#6a3f78;--t:#f2e8f5}
+[data-goal=parents]{--c:#3f6b3a;--t:#e7f1e4}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 Assistant,"Segoe UI",Arial,sans-serif;letter-spacing:-.01em}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1f5f78;outline-offset:2px}
+.wrap{max-width:1480px;margin:0 auto;padding:18px 24px 32px}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:14px}
+h1{font-size:30px;font-weight:800;line-height:1.1;margin:0}
+.search{flex:1 1 240px;max-width:380px;min-height:44px;padding:8px 16px;border:1px solid #9aa7b0;border-radius:10px;background:#fff}
+.search::placeholder{color:#5a6872}
+.places{display:flex;flex-wrap:wrap;gap:6px}
+.places button{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:600}
+.places button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--soft);margin:0}
+
+.cols,.row{display:grid;grid-template-columns:200px 1.3fr 2.4fr 1.05fr;gap:0 14px}
+.board.single .cols{display:none}
+.board.single .row{grid-template-columns:200px 1fr}
+.cols{padding:0 0 6px;font-weight:700;color:var(--soft)}
+.cols span{padding-inline-start:4px}
+.row{background:var(--card);border-radius:14px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.goal{background:var(--c);color:#fff;padding:14px 16px}
+.goal h2{font-size:20px;line-height:1.2;font-weight:700;margin:0}
+.goal p{margin:4px 0 0;font-size:15px}
+.cell{padding:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;align-content:start}
+.cell:last-child{padding-inline-end:14px}
+.cell h3{display:none;grid-column:1/-1;margin:0;font-size:15px;font-weight:700;color:var(--soft)}
+.m{display:block;width:100%;min-height:46px;text-align:start;padding:7px 12px;border-radius:9px;border:1px solid transparent;line-height:1.25}
+.m small{display:block;font-size:14px;font-weight:400}
+.m.on{background:var(--t);border-color:var(--c);font-weight:700;transition:background .15s,color .15s}
+.m.on:hover{background:var(--c);color:#fff}
+.none{background:#fff;border-radius:14px;padding:32px;text-align:center;box-shadow:var(--shadow)}
+.none button,.back{min-height:44px;padding:6px 18px;border-radius:10px;border:1px solid var(--ink);background:#fff;font-weight:700}
+html:has(dialog[open]){overflow:hidden}
+.view a{display:block;width:100%;height:100%;position:relative}
+
+dialog{width:min(1180px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:16px;color:inherit;box-shadow:0 20px 60px rgba(20,32,42,.35);overflow:auto}
+dialog::backdrop{background:rgba(24,36,46,.55)}
+.head{position:sticky;top:0;z-index:1;background:var(--c);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px}
+.head div{flex:1}
+.head h2{font-size:28px;line-height:1.15;margin:0;font-weight:800}
+.head p{margin:2px 0 0;font-size:16px}
+.back{border-color:#fff;color:var(--c);white-space:nowrap}
+.body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;padding:22px 24px}
+.body h3{font-size:19px;margin:18px 0 4px;color:var(--c)}
+.body p{margin:0}
+.body ul{margin:0;padding-inline-start:20px}
+.body li{margin-bottom:4px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{min-height:44px;padding:6px 18px;border-radius:10px;border:1px solid var(--c);background:#fff;font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--c);color:#fff}
+.view{background:#f0f3f5;border-radius:10px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center}
+.view>*{grid-area:1/1}
+.view img,.view iframe{position:relative}
+.view img{width:100%;height:100%;object-fit:contain;display:block}
+.view iframe{width:100%;height:100%;border:0}
+.out{display:inline-block;padding:10px 0;color:var(--c);font-weight:700}
+.more{border-top:1px solid var(--line);padding:16px 24px 22px}
+.more h3{margin:0 0 8px;font-size:17px}
+.more div{display:flex;flex-wrap:wrap;gap:8px}
+.more .m{width:auto}
+
+@media(max-width:1000px){
+  .wrap{padding:16px 14px 28px}
+  .cols{display:none}
+  .row,.board.single .row{grid-template-columns:1fr}
+  .cell,.cell:last-child{padding:12px 14px}
+  .cell+.cell{padding-top:0}
+  .cell:empty{display:none}
+  .cell h3{display:block}
+  .search{max-width:none;flex-basis:100%}
+  .body{grid-template-columns:1fr;gap:18px;padding:18px 16px}
+  .head{padding:12px 16px}.head h2{font-size:23px}
+  .more{padding:16px}
+}
+@media(max-width:760px){
+  h1{font-size:27px}
+  .top{gap:10px 14px}
+  .places{width:100%;display:grid;grid-template-columns:auto auto 1fr auto}
+  .places button{padding:6px 10px}
+  .fold{width:100%;border:0;text-align:start;display:grid;grid-template-columns:1fr auto;align-items:center;min-height:76px;letter-spacing:inherit}
+  .fold h2,.fold p{grid-column:1}
+  .fold::after{content:"";grid-column:2;grid-row:1/3;width:11px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg);margin:-5px 6px 0}
+  .fold[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:5px}
+  .fold:focus-visible{outline-color:#fff;outline-offset:-5px}
+  .m{min-height:50px}
+  .wide{display:none}
+  .head h2{font-size:21px}.head p{font-size:15px}
+  .tabs button{flex:1;padding:6px 8px}
+  .view.img{aspect-ratio:16/9}
+  .view.pdf{aspect-ratio:auto;height:min(62dvh,460px)}
+  .more div{flex-direction:column}.more .m{width:100%}
+  dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+}
+@media(max-height:480px){.head{position:static}}
+@media(max-width:480px){
+  .cell{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <h1>דגמים של השתלבות</h1>
+    <input class="search" id="q" type="search" placeholder="חיפוש: שם דגם, בית ספר או נושא" aria-label="חיפוש דגם">
+    <div class="places" id="places" role="group" aria-label="סינון לפי מקום"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </header>
+  <div class="board" id="board"></div>
+</main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<script>
+const PLACES={gan:'בגן',school:'בבית הספר',community:'בקהילה'};
+const GOALS={
+  whole:['שינוי בכל המסגרת או השכבה'],
+  shared:['למידה ועשייה משותפת'],
+  personal:['מענה אישי או קבוצה קטנה'],
+  parents:['קשר הורה–ילד']
+};
+// טקסט הדגמים מועתק כלשונו מהמצגת. img = תמונת הסיכום, pdf = המצגת המצורפת (Google Drive).
+const M=[
+ {id:'gvanim',g:'whole',p:'gan',n:'גני גוונים',
+  d:'מודל השתלבות אקולוגי המשלב חינוך, טיפול וחיים חברתיים בתוך שגרת הגן. העבודה מתבצעת בצוות רב־מקצועי (גננת, גננת שילוב ואנשי מקצוע פרא־רפואיים) ופועלת בסביבה הטבעית של הילד.',
+  k:['מענה מותאם במליאה, קבוצות קטנות ובאופן אישי','פיתוח מיומנויות רגשיות־חברתיות (SEL)','שיתוף הורים וקהילה','איזון במספר הילדים ותנאים מערכתיים תומכים'],
+  r:'חיזוק תחושת השייכות והביטחון של הילדים, השתלבות במסגרות כוללניות ושיפור בעבודה הרב־מקצועית.',
+  img:'1ehutcdvdtGrljd306CQNygGAEPlh3-J5',pdf:'1UZ4Puo84SCOTOKKg_AzchQoZdXaHzdPF'},
+ {id:'teomim',g:'whole',p:'gan',n:'גנים תאומים',
+  d:'מודל שיתופי בין גן רגיל לגן חינוך מיוחד הפועלים בסמיכות ומקיימים פעילויות משותפות קבועות. העבודה מבוססת על שיתופי פעולה מובנים, התאמה הדדית וקידום ערכי הכלה ונורמליזציה.',
+  k:['מפגשים קבועים ואינטראקציות חברתיות טבעיות','בניית פעילויות מותאמות לכלל הילדים','למידה הדדית בין צוותים','שיתוף והסברה להורים'],
+  r:'עלייה באינטראקציות חיוביות, חיזוק תחושת שייכות והטמעת ערכי הכלה ושוויון במערכת.',
+  img:'1sLHFzM-8OZJIIeHNR2KeH8XGryXKg5bP',pdf:'1ZBhc72va5hWsCujgF4x4bPz6rQJRful0'},
+ {id:'rohav',g:'whole',p:'gan',n:'מודל שעות רוחב',
+  d:'מודל מערכתי הרואה בגן יחידה שלמה ומקצה שעות שילוב מרחביות לכלל הילדים כחלק מהשגרה. העבודה מתבצעת על ידי גננת שילוב בשיתוף צוות הגן, מתוך גמישות פדגוגית ותיאום מקצועי.',
+  k:['מענה גני כולל ולא פרטני','גמישות והתאמה לצרכים משתנים','חיזוק הצוות והטמעת שפה מקצועית','עבודה מניעתית בתוך שגרה'],
+  r:'שיפור אקלים הגן, הפחתת עומסים והתערבויות פרטניות וחיזוק תפיסת שילוב מערכתית.',
+  img:'1wI3tsGjU9N6sSUrucSf4xFueFgaBvSsf',pdf:'1UZX9iw2B1-5hARz3ue63cd8C29sUiaAA'},
+ {id:'makom',g:'whole',p:'school',n:'מקום לכל תלמיד',s:'מצפה גולן',
+  d:'מודל בית־ספרי לשילוב תלמידי חנ"מ בכיתות הגדולות תוך שמירה על זהות ושייכות כפולה. לכל תלמיד נבנית מערכת אישית המאפשרת השתלבות לימודית וחברתית.',
+  k:['מקום קבוע בכיתה הגדולה','מערכות אישיות מותאמות','אירועים ופרויקטים משותפים','שיתוף הורים פעיל'],
+  r:'חיזוק תחושת שייכות ושוויון ויצירת קשרי חברות משמעותיים.',
+  img:'1tkjDvagwgdFe936r6G_jeoJnKjTe_In5',pdf:'1qEbk05cWLf1Apf7ypxiQMD7oQ678XXMJ'},
+ {id:'kita',g:'whole',p:'school',n:'כיתה בתוך כיתה',s:'אורט חט"ב',
+  d:'מודל שכבתי בו שתי כיתות פועלות במרחב משותף עם צוות מורחב ומשאבים מתוגברים. רוב שעות הלמידה מתקיימות יחד, עם חלוקה לרמות במקצועות מרכזיים.',
+  k:['צוות מורחב וליווי מתכללת','למידה משותפת לצד חלוקה לרמות','מעטפת רגשית ופדגוגית','פגישות שיח כיתתיות קבועות'],
+  r:'חיזוק שייכות, צמצום פערים ועלייה בתחושת הצלחה.',
+  img:'1K5P52n4xOYAf08nzfWNiPdSYzWIQXer8',pdf:'1YyXADuVpQdD6IMISiu4oOloRiQxskggc'},
+ {id:'reshet',g:'whole',p:'school',n:'רש״ת – מרחבי למידה',s:'גמלא',
+  d:'מודל שכבתי המשלב תלמידי חנ"מ וחינוך רגיל ברצף למידה משותף המבוסס על מיפוי והערכה מתמשכים. העבודה מתקיימת בקבוצות דינמיות תוך חיזוק תחושת השייכות השכבתית.',
+  k:['רצף למידה ללא גבולות נוקשים','חלוקה לקבוצות לפי מיפויים','הוראה הדדית של צוותים','מענה לימודי ורגשי מותאם'],
+  r:'שיפור הישגים, תחושת שייכות גבוהה והתרחבות המודל לשכבות נוספות.',
+  img:'1IXc7IXHmqF3WEiUHkxU9FB0nURINXgFX',pdf:'1yRChwRZUmLW5fsCS-s8u-YDbDSHlbBsF'},
+ {id:'ayalim',g:'whole',p:'school',n:'איגום משאבים',s:'איילים',
+  d:'מודל בית־ספרי מערכתי המאחד חינוך רגיל וחינוך מיוחד תחת תפיסה של מענה על פי צורך ולא זכאות. העבודה מתבצעת באמצעות מיפויים, קבוצות דיפרנציאליות, חדר מורים לומד ומערך טיפולי משולב.',
+  k:['איגום משאבים לכלל התלמידים','למידה דיפרנציאלית משותפת','שפה פדגוגית אחידה','שמירת תלמידים בקהילה'],
+  r:'ירידה בהפניות לוועדות זכאות, שיפור אקלים והישגים וחיזוק תחושת שייכות ארגונית.',
+  img:'1vFWNahH-wnCH-oW6tBcNJTDKIZfAdcQS',pdf:'1shT8hGVE3tY5qkz-xweb_oGXVspUdzrV'},
+ {id:'lev',g:'whole',p:'school',n:'מרכז הלב',s:'גולן, חספין',
+  d:'מודל שכבתי המבוסס על תפיסת "בית משותף" – קהילה לימודית אחת הפועלת מתוך מעבר מהפרדה לשותפות מלאה. המודל כולל כיתה מרכזית בה יש מקום לכלל התלמידים, ולצידה מרחב ייעודי – "מרכז הלב" – אליו יוצאים תלמידים לקבלת תגבור ומענים מותאמים לפי צורך.',
+  k:['כיתה מרכזית משותפת המאפשרת שייכות ונורמטיביות לכלל התלמידים','מרחב "מרכז הלב" למענים פרטניים ותגבורים בהתאם לצורך','צוות חינוכי וטיפולי משולב הפועל באחריות משותפת','התאמות פדגוגיות ואישיות לפי צורכי הילד ולא לפי הגדרתו'],
+  r:'חיזוק תחושת השייכות והנורמטיביות, שיפור בדימוי העצמי ובהשתלבות החברתית והלימודית של התלמידים.',
+  img:'1XMqy42HZnP9c9A-RvwCzy9phppgL-Ppc',pdf:'1dTzocyB_aK5dRvO5TZanJ71MGjYKs8PG'},
+ {id:'tipulit',g:'shared',p:'gan',n:'קבוצה טיפולית משולבת בין גנים',
+  d:'מודל קבוצתי משלב ילדים מגן תקשורת וילדים מהחינוך הכוללני, לקידום התפתחות חברתית ורגשית בסביבה טבעית ומגוונת. העבודה מתבצעת בהנחיית מרפאה בעיסוק וגננת שילוב בקבוצה קבועה המדמה מסגרת לימודית רגילה.',
+  k:['למידה הדדית מתוך שונות כמקור כוח','תרגול מיומנויות חברתיות, רגשיות ותפקודיות','הכנה הדרגתית לכיתה א’','תיאום ושיתוף פעולה בין מסגרות'],
+  r:'שיפור ביוזמה חברתית, ויסות ותחושת שייכות, לצד חיזוק אמפתיה והכלה בקרב כלל הילדים.',
+  img:'1p1M5JI3c5N-4lYluJH0-T0ArxekjiQZj',pdf:'1WWlEpJH63RwYeeSwNxbQZq-YeXq0b3-x'},
+ {id:'magen',g:'shared',p:'school',n:'סיירת מגן',
+  d:'מודל מנהיגות תלמידים לשמירה על מרחב בטוח בהפסקות, בשילוב תלמידי חנ"מ ובוגרים. התלמידים עוברים הכשרה בגישור ומובילים התערבות חברתית בליווי צוות.',
+  k:['הכשרת תלמידים בגישור','אחריות חברתית והעצמה','ליווי מקצועי שבועי','מענה לקונפליקטים בזמן אמת'],
+  r:'ירידה באירועי אלימות ועלייה בתחושת המוגנות בבית הספר.',
+  img:'1KGoTmQXU-Mx0FgxnBUCZoW_8_82l_-XE',pdf:'19wHChRt1KWXVOrc9O4uEYsIG0_UBdSEL'},
+ {id:'voca',g:'shared',p:'school',n:'אנגלית עם VOCA TOOKI',
+  d:'מודל שכבתי ללמידת אנגלית באמצעות פלטפורמה דיגיטלית חווייתית, המעודדת הנעה והנאה. העבודה מתקיימת בקבוצות הטרוגניות משתי כיתות, בשילוב תלמידי חנ"מ בשיעור שבועי משותף.',
+  k:['למידה מתוקשבת חווייתית','קבוצות הטרוגניות משולבות','יוזמה פדגוגית של המחנכות','חיזוק קשרים חברתיים דרך למידה'],
+  r:'השתתפות מלאה, חוויית למידה חיובית והרחבת המודל לשכבות נוספות.',
+  img:'1Wjl239OyqrXQ8E3T0Fkd1HJxwXqEJdMp',pdf:'1RTuZjralrS3Tz6Hc1TK74hAV_I8HtFL6'},
+ {id:'bari',g:'shared',p:'school',n:'נבחרת אורח חיים בריא',
+  d:'מודל בית־ספרי בהובלת כיתת חנ"מ לקידום תזונה ואורח חיים בריא לכלל תלמידי בית הספר. העבודה מתבצעת באמצעות דוכן הסברה וחלוקת מזון בריא בהפסקות.',
+  k:['הובלה של תלמידי חנ"מ','למידה יישומית וחווייתית','שיתוף תלמידי השכבה','עידוד הרגלים בריאים'],
+  r:'השתתפות רחבה ואימוץ הרגלי תזונה בריאים בקרב תלמידי בית הספר.',
+  img:'1d8k_Ta_xbL9okZMEH0YyAFNk6Yjb6RQc',pdf:'1rkoRTagIQPUhoyfSM4tC571cIDCsJVtl'},
+ {id:'batmitzva',g:'shared',p:'school',n:'תוכנית בת מצווה',
+  d:'מודל שכבתי המלווה בנות בשנת בת מצווה באמצעות סדנאות חברתיות וחווייתיות. העבודה מתקיימת במפגשים שבועיים המחזקים למידה עצמאית ושייכות.',
+  k:['סדנאות חברתיות שנתיות','חיזוק תחושת מסוגלות','שייכות לשכבה','מענה פרטני בעת צורך'],
+  r:'שיתוף פעולה, שמחה והעמקת חוויה לימודית וחברתית.',
+  img:'1dahs6X1Dw8KDc-T8W15qYpQGbyYzMzHO',pdf:'1BdfO_U2PS_tQGMql5qvVx02K4eeSkVJb'},
+ {id:'pbl',g:'shared',p:'school',n:'PBL – מסע יהודי',
+  d:'מודל שכבתי של למידת חקר מבוססת מקום (PBL) סביב זהות יהודית־ישראלית. העבודה מתקיימת בקבוצות הטרוגניות החוקרות נושאים ערכיים ולימודיים באמצעות כלי חקר מגוונים.',
+  k:['למידה משמעותית דרך חקר וזהות','קבוצות משולבות חנ"מ וחנ"ר','התאמת משימות ותכנים','חיזוק שותפות צוותית'],
+  r:'מעורבות גבוהה, חוויית הצלחה ושיפור לימודי וחברתי לכלל התלמידים.',
+  img:'18l7dYVeJwtnRESsBW3VKEzjArPQgNJQY',pdf:'14iz1oSZCAW2tDCxbVw6oIMjg8eTfErIa'},
+ {id:'inyan',g:'shared',p:'school',n:'למידה לפי תחומי עניין',
+  d:'מודל שכבתי היוצר קבוצות רב־גילאיות על פי תחומי עניין, במטרה לחזק מיומנויות חברתיות ובחירה אישית. העבודה מתקיימת בקורסים רוחביים המשלבים את כלל תלמידי השכבה.',
+  k:['חלוקה לפי תחומי עניין ולא לפי כיתה','שילוב תלמידי חנ"מ בכלל הקורסים','חיזוק קשרים חברתיים','פיתוח מיומנויות והתמקצעות'],
+  r:'יצירת חברויות חדשות, מעורבות גבוהה והתפתחות לימודית וחברתית.',
+  img:'1-15zNSYnU5iy13va0ytdKZuUqpaPi2dI',pdf:'1h5cOPP-yOgKA3bh_1g9o3tYJweqD_XYd'},
+ {id:'iton',g:'shared',p:'school',n:'עיתון שכבתי',
+  d:'מודל שכבתי לפיתוח מיומנויות תקשורת דרך הפקת עיתון משותף לכיתת תקשורת וכיתה משלבת. העבודה מתקיימת בצוותים מעורבים בליווי קלינאי תקשורת.',
+  k:['תוצר משמעותי משותף','צוותים מעורבים משתי הכיתות','פיתוח מיומנויות שיח וראיון','הפחתת סטיגמות וחיזוק קשרים'],
+  r:'חיזוק כישורים חברתיים ותקשורתיים והמשכיות המודל משנה לשנה.',
+  img:'1j6ecBMoDtvAuFvOCzNCOHm8w0Fll5coz',pdf:'1DXiH1azHuV5GO3SMNXA5TnIylUUTs3bJ'},
+ {id:'lazuz',g:'shared',p:'community',n:'שווה לזוז',
+  d:'מודל קהילתי היוצר מפגשים ספורטיביים־חברתיים לילדים עם מוגבלות פיזית מכיתות ד–ה, מקבוצות בתי ספר שונות. הפעילות מתקיימת בהובלת פיזיותרפיסט במרחבים קהילתיים מגוונים אחת לרבעון.',
+  k:['קבוצת שווים לילדים עם אתגרים דומים','פעילות מוטורית־חברתית מותאמת','שיתוף פעולה עם הרשות ועמותת איל"ן','פריסה גיאוגרפית מותאמת לאזורי מגורים'],
+  r:'רצון להמשך השתתפות וחיזוק תחושת השייכות החברתית בקרב המשתתפים.',
+  img:'1l_69lu_uncyZlUZlFepfwmshta8HVmZ5',pdf:'1HIQOaC92DCQIfhKrX33MZvTJCmCuOCSA'},
+ {id:'zakaut',g:'personal',p:'gan',n:'מענה מקצועי לפני קבלת זכאות',
+  d:'מודל זמני המספק מענה חינוכי מיידי לילדים הזקוקים להתערבות טרם ועדת זכאות, באמצעות שעות שילוב מצומצמות. העבודה מתקיימת בתוך מסגרת הילד ובהתאמה לצרכיו.',
+  k:['מענה ביניים מוגבל בזמן','התערבות ממוקדת לייצוב תפקוד','תמיכה בצוות החינוכי','שמירה על רצף חינוכי'],
+  r:'ייצוב או שיפור בתפקוד, הפחתת מצוקה והיערכות מושכלת להמשך תהליך פורמלי.',
+  img:'1Kzw7m-TdAFS-18Ll-nK1MUknLZapf0kM',pdf:'1EteDilvREcMQLuQO4jKapAkXPUsQ5jqV'},
+ {id:'maavar',g:'personal',p:'gan',n:'תוכנית אישית כהכנה למעבר מסגרת',
+  d:'מודל ביניים המעניק לילד מענה חינוכי־טיפולי מדורג טרם ועדת זכאות, באמצעות שילוב חלקי בגן חינוך מיוחד. העבודה מתבצעת בתכנית אישית מותאמת, בשיתוף צוותים, הורים ופיקוח.',
+  k:['שילוב מדורג ומוגבל בזמן','תיאום רב־מערכתי והסכמת הורים','התאמה אישית לצרכים תפקודיים ורגשיים','רצף והיערכות להחלטות עתידיות'],
+  r:'ייצוב ושיפור בתפקוד, צמצום מצוקה וגיבוש תמונה מקצועית להמשך מסלול חינוכי.',
+  img:'12B00JVTdi8VQrHzj5LSWAClm-BAaDWm6',pdf:'1Wbao42mVHrHuvWuSBotI0FnF-QPGVX4w'},
+ {id:'lashon',g:'personal',p:'school',n:'שיעורי לשון בכיתה הגדולה',
+  d:'מודל פרטני לשילוב תלמידי כיתה קטנה בשיעורי לשון בכיתה הגדולה, בדגש על קריאה דיאלוגית וסוגות כתיבה. הקבוצה משתלבת פעמיים בשבוע ללמידה משותפת וקידום מיומנויות אורייניות.',
+  k:['שילוב קבוע במקצוע שפה','עבודה על קריאה וכתיבה','רווח חברתי והדדי לשתי הכיתות','הגדלת היקף המשתלבים בהדרגה'],
+  r:'קידום אוריינות, חיזוק תחושת מסוגלות ועלייה במספר התלמידים המשולבים.',
+  img:'1WcvkzSlI4TJZ23ubAyMprwbaCAW_IEwb',pdf:'1iHfsG_ZBMgXcNVxnWdC5WqjdEljAspfz'},
+ {id:'tigbur',g:'personal',p:'school',n:'תגבור לימודי',
+  d:'מודל פרטני־קבוצתי המספק תגבור לימודי מעבר לשעות השילוב הקיימות, במטרה לשמר השתייכות לבית הספר. העבודה מתקיימת בקבוצות דו־גילאיות קטנות עם תכנית מותאמת ואסטרטגיות למידה ייעודיות.',
+  k:['תגבור אינטנסיבי בקבוצה קטנה','התאמת תכנית אישית לכל קבוצה','שילוב אסטרטגיות למידה ועידוד','מניעת מעבר למסגרות חינוך מיוחד'],
+  r:'התקדמות לימודית, תחושת הצלחה ושימור התלמידים בקהילת בית הספר.',
+  img:'1oQhvzCuFod1yAezNqjjqdwrS1rdXrnhd',pdf:'17jfY2OgVTkw5sVpM1vyazEHk6nDoqnPt'},
+ {id:'ishit',g:'personal',p:'school',n:'מערכת אישית בחט"ב',
+  d:'מודל פרטני לשילוב תלמיד בתחומי החוזק שלו באמצעות מערכת שעות אישית. התלמיד משתלב בשיעורים מקצועיים בכיתה אחרת בליווי ותיאום בין המחנך, רכז חנ"מ וצוות מקצועי.',
+  k:['התאמה אישית של מערכת שעות','שילוב בתחומי חוזק','תיאום ושיתוף פעולה בין צוותים','מעקב שוטף מול מורים מקצועיים'],
+  r:'חיזוק דימוי עצמי, הצלחה לימודית וחברתית והעמקת תחושת השייכות.',
+  img:'1nHGuFrr8BMh7QUf4w2pqSeeZCclLLydC',pdf:'1-Qi5Cf3WtByU-TLBnjr_RPHiu6nlFQAG'},
+ {id:'alma',g:'personal',p:'school',n:'מרכז עלמ״א',s:'אולפנית',
+  d:'מרכז בית־ספרי המעניק מעטפת תומכת לנערות המתמודדות עם אתגרים קוגניטיביים, בדגש על עצמאות וכישורי חיים. הלמידה משלבת השתלבות בכיתת אם לצד מרחב ייעודי חווייתי ומקצועי.',
+  k:['מענה דיפרנציאלי מותאם אישית','שותפות בין מחנכת עלמ"א למחנכת האם','פיתוח כישורי חיים והכשרה תעסוקתית','מעטפת רגשית וחברתית תומכת'],
+  r:'חיזוק תחושת מסוגלות, התמדה והכנה מיטבית לחיים עצמאיים.',
+  img:'1bSkzq8oRBc55pbkVuvgWEtBkVOhU-9Kg',pdf:'1BR-j_yGQsu2M_g4UuS7C1wohKz2ax4PR'},
+ {id:'gananet',g:'parents',p:'gan',n:'למידה משותפת הורה-ילד-גננת שילוב',
+  d:'מודל פרטני המחזק רצף בין הבית לגן באמצעות השתתפות הורה בשיעורי שילוב בהנחיית גננת שילוב. העבודה משלבת למידה, משחק והדרכה הורית בתוך הסביבה הטבעית של הילד.',
+  k:['ההורה כשותף פעיל בתהליך השילוב','רכישת כלים יישומיים לבית','שפה משותפת בין בית לגן','ליווי ורפלקציה מקצועית שוטפת'],
+  r:'חיזוק קשר הורה–ילד, שיפור בתקשורת ובוויסות והעמקת שיתוף הפעולה עם המסגרת.',
+  img:'10imYg6JQddLO9ug-mqzFvn6whV0HVnl6',pdf:'1Nfd1Cl3nmbZzAL4ffm0mMd7Ml9lXv58h'},
+ {id:'kvutza',g:'parents',p:'community',n:'קבוצה: הורים-ילדים-אנשי מקצוע',
+  d:'מודל התערבות קבוצתי הורה–ילד המשלב קלינאית תקשורת ומרפאה בעיסוק, מתוך תפיסה שההורה שותף מרכזי בתהליך ההתפתחותי. העבודה מתבצעת בקבוצה שנתית חווייתית המשלבת למידה, משחק ורכישת כלים ליישום בבית.',
+  k:['שותפות פעילה של ההורה ורכישת כלים יישומיים','עבודה רב־מקצועית משולבת תקשורת ועיסוק','למידה חווייתית וקבוצתית מותאמת גיל','רצף בין הקליניקה, הבית והמסגרת החינוכית'],
+  r:'שיפור במיומנויות שפה, תקשורת וויסות, חיזוק קשר הורה–ילד והגברת המסוגלות ההורית.',
+  img:'1Z4YYtdmBwqWrNRPj6C4aQWv-yl4OW61J',pdf:'1IkVAUjVgWImfZoq_vdD-N8pfAkI3BSLJ'},
+ {id:'sifria',g:'parents',p:'community',n:'מפגש הורה-ילד בספרייה העירונית',
+  d:'מודל קהילתי לחיזוק קשר הורה–ילד דרך מפגשים חווייתיים בספרייה העירונית, בשיתוף גורמי חינוך וקהילה. העבודה משלבת קריאה, יצירה ומשחק בסביבה נגישה ולא פורמלית.',
+  k:['זמן איכות וחיזוק קשר הורה–ילד','קידום שפה ואוריינות בדרך חווייתית','מרחב קהילתי נגיש ולא סטיגמטי','השתתפות פתוחה וגמישה למשפחות'],
+  r:'חיזוק אינטראקציה חיובית, שימוש בכלים בבית והעמקת תחושת השייכות לקהילה.',
+  img:'1xnPhMCMI5WoS1_eJ0f3qQZRR9dG-c-Fb',pdf:'1KNxnJdkFRHoPmo0NZXWa0h6oRP3dWS-K'},
+ {id:'susim',g:'parents',p:'community',n:'העצמה וחיזוק הקשר בעזרת סוסים',
+  d:'מודל קבוצתי חווייתי לחיזוק קשר הורה–ילד באמצעות עבודה עם סוסים בסביבה טיפולית. העבודה מתקיימת בסדנה מובנית בהנחיית איש מקצוע ומשלבת התנסות, עיבוד רגשי והשלכה לחיי היומיום.',
+  k:['למידה חווייתית דרך עשייה משותפת הורה–ילד','שימוש בסוס ככלי לשיקוף תקשורת ורגשות','פיתוח ויסות רגשי וחיזוק אמון ושיתוף פעולה','פיתוח תחושת מסוגלות והשלכה לחיי היומיום'],
+  r:'שיפור באיכות הקשר הורה–ילד, חיזוק התקשורת ושיתוף הפעולה, עלייה בתחושת המסוגלות ופיתוח יכולות ויסות רגשי.',
+  img:'1gVlnpY_EgOSnO_LomcNUfpBU9DGtg20E',pdf:'1NghZNXAQC1CojaCrqZdovCnhxuAVdK_i'}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const norm=s=>s.toLowerCase().replace(/["'״׳]/g,'').replace(/[-־–]/g,' ');
+M.forEach(m=>m.t=norm([m.n,m.s,m.d,(m.k||[]).join(' '),m.r,GOALS[m.g][0],PLACES[m.p]].filter(Boolean).join(' ')));
+let place='', pushed=false;
+const phone=matchMedia('(max-width:760px)'), opened=new Set();
+
+const btn=m=>{
+  const label=esc(m.n)+(m.s?`<small>${esc(m.s)}</small>`:'');
+  return `<button class="m on" data-open="${m.id}">${label}</button>`;
+};
+function render(){
+  const words=norm($('q').value).split(/\s+/).filter(Boolean);
+  const hits=M.filter(m=>(!place||m.p===place)&&words.every(w=>m.t.includes(w)));
+  const folds=phone.matches&&!place&&!words.length;  // בנייד: קטגוריות מקופלות, ובחיפוש או סינון הכול פתוח
+  const head=(g,title,n)=>{
+    const t=`<h2>${title}</h2><p>${n===1?'דגם אחד':n+' דגמים'}</p>`;
+    return folds?`<button class="goal fold" data-fold="${g}" aria-expanded="${opened.has(g)}">${t}</button>`:`<div class="goal">${t}</div>`;
+  };
+  const ps=place?[place]:Object.keys(PLACES);
+  const rows=Object.entries(GOALS).map(([g,[title]])=>{
+    const inGoal=hits.filter(m=>m.g===g);
+    if(!inGoal.length) return '';
+    return `<section class="row" data-goal="${g}">${head(g,title,inGoal.length)}`+
+      (folds&&!opened.has(g)?'':
+      ps.map(p=>{const c=inGoal.filter(m=>m.p===p);return `<div class="cell">${c.length?`<h3>${PLACES[p]}</h3>`+c.map(btn).join(''):''}</div>`}).join(''))+'</section>';
+  }).join('');
+  $('board').className='board'+(place?' single':'');
+  $('board').innerHTML=rows?`<div class="cols"><span></span>${ps.map(p=>`<span>${PLACES[p]}</span>`).join('')}</div>`+rows
+    :`<div class="none"><p>לא נמצא דגם מתאים.</p><button id="clear">הצגת כל הדגמים</button></div>`;
+  $('count').textContent=hits.length===M.length?`${M.length} דגמים`:`${hits.length} מתוך ${M.length}`;
+  $('places').innerHTML=[['','הכול'],...Object.entries(PLACES)].map(([k,v])=>`<button data-place="${k}" aria-pressed="${k===place}">${v}</button>`).join('');
+}
+
+function show(m){
+  const dlg=$('dlg'), sib=M.filter(x=>x.g===m.g&&x!==m);
+  dlg.dataset.goal=m.g;
+  dlg.innerHTML=`<div class="head"><div><h2 id="dt">${esc(m.n)}</h2><p>${GOALS[m.g][0]} · ${PLACES[m.p]}${m.s?' · '+esc(m.s):''}</p></div><button class="back" data-close>חזרה<span class="wide"> לכל הדגמים</span></button></div>
+  <div class="body"><div><p>${esc(m.d)}</p><h3>דגשים מרכזיים</h3><ul>${m.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>תוצאות</h3><p>${esc(m.r)}</p></div>
+  <div><div class="tabs"><button data-view="img">תמונת סיכום</button><button data-view="pdf">מצגת הדגם</button></div><div class="view" id="view"></div><a class="out" id="out" target="_blank" rel="noopener">פתיחה בחלון מלא</a></div></div>
+  ${sib.length?`<div class="more"><h3>עוד דגמים: ${GOALS[m.g][0]}</h3><div>${sib.map(btn).join('')}</div></div>`:''}`;
+  const full=`https://lh3.googleusercontent.com/d/${m.img}=w2400`;
+  const view=v=>{
+    $('view').className='view '+v;
+    dlg.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
+    $('view').innerHTML=v==='img'?`<a href="${full}" target="_blank" rel="noopener noreferrer"><img src="https://lh3.googleusercontent.com/d/${m.img}=w1600" referrerpolicy="no-referrer" alt="תמונת סיכום של הדגם ${esc(m.n)}, פתיחה בגדול"></a>`
+      :`<span>המצגת נטענת…</span><iframe src="https://drive.google.com/file/d/${m.pdf}/preview" title="מצגת הדגם ${esc(m.n)}" allowfullscreen></iframe>`;
+    $('out').href=v==='img'?full:`https://drive.google.com/file/d/${m.pdf}/view`;
+    $('out').textContent=v==='img'?'הגדלת התמונה':'פתיחת המצגת בחלון מלא';
+  };
+  dlg.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
+  view('img');
+  if(!dlg.open) dlg.showModal();
+  dlg.scrollTop=0;
+}
+// לכל דגם כתובת משלו (index.html#ayalim), וכפתור "אחורה" של הדפדפן סוגר את הדגם
+function route(){
+  const m=M.find(x=>x.id===location.hash.slice(1));
+  if(m) show(m); else if($('dlg').open) $('dlg').close();
+}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]'), p=e.target.closest('[data-place]');
+  const f=e.target.closest('[data-fold]');
+  if(o){ if($('dlg').open) location.replace('#'+o.dataset.open); else {pushed=true;location.hash=o.dataset.open} }
+  else if(f){const g=f.dataset.fold;opened.has(g)?opened.delete(g):opened.add(g);render();document.querySelector(`[data-fold="${g}"]`).focus()}
+  else if(p){place=p.dataset.place;render();document.querySelector(`[data-place="${place}"]`).focus()}
+  else if(e.target.closest('[data-close]')||e.target===$('dlg')) $('dlg').close();
+  else if(e.target.id==='clear'){place='';$('q').value='';render();$('q').focus()}
+});
+$('dlg').addEventListener('close',()=>{$('dlg').innerHTML='';if(location.hash){if(pushed)history.back();else history.replaceState(null,'',location.pathname+location.search)}pushed=false});
+phone.addEventListener('change',render);
+$('q').addEventListener('input',render);
+addEventListener('hashchange',route);addEventListener('popstate',route);
+render();route();
+</script>
+</body>
+</html>
