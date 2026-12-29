@@ -13,33 +13,37 @@ h2{font-size:21px;margin:16px 0 10px}
 #cs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}.c{grid-column:span 2}.c:nth-child(5){grid-column:2/span 2}
 .c{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #26353b24;display:flex;flex-direction:column}
 .im{height:170px;background:var(--l);padding:9px;position:relative}.im img{width:100%;height:100%;object-fit:contain;display:block}
-.mm{position:absolute;top:9px;right:9px;background:#fff;border-radius:7px;padding:0 8px;font-size:14px;font-weight:700;color:var(--c)}
-.b{padding:9px 13px 12px;display:flex;flex-direction:column;flex:1}h3{font-size:19px;line-height:1.2;margin:0}.by{font-size:15.5px;font-weight:600;color:var(--c)}
+.mm{background:var(--l);border-radius:7px;padding:0 8px;font-size:14px;font-weight:700;color:var(--c);white-space:nowrap}
+.b{padding:9px 13px 12px;display:flex;flex-direction:column;flex:1}h3{font-size:19px;line-height:1.2;margin:0}.by{font-size:15.5px;font-weight:600;color:var(--c);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px 8px;margin-top:2px}
 .b p{margin:4px 0 0;font-size:15.5px;line-height:1.35;color:#43535a}.b p b{color:#26353b}
-.bt{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:8px}.bt a{background:var(--c);color:#fff;text-decoration:none;font-weight:700;border-radius:9px;padding:4px 16px;border:2px solid var(--c)}.bt a+a{background:#fff;color:var(--c)}.bt a:hover{text-decoration:underline}
+.bt{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:8px}.bt a{background:var(--c);color:#fff;text-decoration:none;font-weight:700;border-radius:9px;padding:4px 16px;border:2px solid var(--c)}.bt a+a,.bt button{background:#fff;color:var(--c)}.bt button{font:inherit;font-weight:700;border-radius:9px;padding:4px 16px;border:2px solid var(--c);cursor:pointer}.b3{gap:6px}.b3 a,.b3 button{padding:4px 9px}.bt a:hover,.bt button:hover{text-decoration:underline}
 #x{margin-top:18px;border-top:2px solid var(--l);padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 30px;align-items:baseline;font-size:16px}#x h2{font-size:17px;margin:0}#x a{color:var(--c);font-weight:700;margin-inline-start:6px}
 footer{margin-top:12px;font-size:14px;color:#4b5b61}
 @media(max-width:1000px){#cs{grid-template-columns:repeat(6,minmax(0,1fr))}.c:nth-child(5){grid-column:span 2}.c:nth-child(7){grid-column:3/span 2}}
 @media(max-width:760px){main{padding:14px 12px}header{padding:12px 15px}h1{font-size:26px}header p{font-size:16px}#cs{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.c:nth-child(7){grid-column:2/span 2}.im{height:165px}}
-@media(max-width:520px){#cs{grid-template-columns:minmax(0,1fr)}#cs .c{grid-column:auto;flex-direction:row}.im{width:118px;height:auto;flex:none;padding:8px}.im img{height:auto;max-height:165px}.mm{position:static;display:block;text-align:center;margin-top:7px;padding:0 2px;font-size:13px}.b{padding:9px 12px 11px}#x{display:block}#x>div{margin-top:7px}}
+@media(max-width:520px){#cs{grid-template-columns:minmax(0,1fr)}#cs .c{grid-column:auto;flex-direction:row}.im{width:118px;height:auto;flex:none;padding:8px}.im img{height:auto;max-height:165px}.b{padding:9px 12px 11px}#x{display:block}#x>div{margin-top:7px}}
+#sm{position:fixed;margin:0 auto;width:min(540px,calc(100% - 24px));max-height:calc(100% - 16px);overflow:auto;border:0;border-top:7px solid var(--c);border-radius:16px;padding:18px 24px 24px;background:#fff;color:#26353b;box-shadow:0 12px 44px #26353b66}
+#sm::backdrop{background:#26353b80}#sm h2{font-size:24px;margin:0;padding-inline-end:46px}#sm .au{margin:3px 0 12px;font-size:17px;font-weight:600}#sm .tx{margin:0;font-size:20px;line-height:1.6}
+#sx{float:inline-end;width:40px;height:40px;border-radius:50%;border:0;background:var(--l);color:#26353b;font-size:19px;font-weight:700;line-height:1}
 </style></head><body><main>
 <a id="bk" href="../language-hub/">→ חזרה לחינוך לשוני</a>
 <header><div><h1>מצעד הספרים תשפ"ז</h1><p>יום הבחירות לספר האהוב: יום שלישי, י"א באייר, 18.5.2027</p></div><a class="gov" id="gov">לאתר מצעד הספרים של משרד החינוך</a></header>
 <h2>פעילויות לפי ספר, מתוך הרשימה לכיתות א'–ג'</h2>
 <div id="cs"></div><section id="x"></section>
 <footer>הפעילויות נכתבו על ידי מדריכות ספריות בתי הספר במשרד החינוך.</footer></main>
+<dialog id="sm" aria-labelledby="smt"><button id="sx" type="button" aria-label="סגירה">✕</button><h2 id="smt"></h2><p class="au"></p><p class="tx"></p></dialog>
 <script>
-// כרטיס לספר: n=שם, by=מאת, a=כריכה (covers), mm=1 מופיע גם ברשימה הממלכתית-דתית, d=הסיפור, p=מה בפעילות, l=[[נוסח הכפתור, קישור]]
+// כרטיס לספר: n=שם, u=מאת, a=כריכה (covers), mm=1 מופיע גם ברשימה הממלכתית-דתית, s=תקציר (נפתח בחלונית), p=מה בפעילות, l=[[נוסח הכפתור, קישור]]
 const D=i=>`https://drive.google.com/file/d/${i}/view`,GOV='https://libraries.education.gov.il/books-parade/',
  PDF='https://meyda.education.gov.il/files/AgafA/Sifriya/games/2027/';
 const M=[
-{n:'בילי בינתיים',by:'איריס ארגמן',a:'billy',mm:1,d:'גיא מוצא כלבה ברחוב. עד שיימצא לה בית היא נשארת אצלו, ונעשית חלק מהמשפחה.',p:'שיחה על קשר ועל פרידה, ובנק מילים ורגשות.',l:[['לפעילות',D('1MytGbySIG4HPChze9yBCgD432VMSr_RE')]]},
-{n:'היא לא מכשפה!',by:"הדס ליבוביץ'",a:'witch',mm:1,d:'רומי בטוחה שהשכנה היא מכשפה, ואחותה הגדולה מנסה לשכנע אותה שלא.',p:'שיחה על דעות קדומות, חיפוש חיות באיורים וספרון שיקויים.',l:[['לפעילות',D('1xfg35JdF4Iren_Q6MkRfrYjbLg6b4dKC')]]},
-{n:'למחשבות שלי יש כנפיים',by:'מגי סמית',a:'wings',mm:1,d:'ילדה לא מצליחה להירדם מרוב מחשבות, ואימא מלמדת אותה לתת מקום למחשבות הטובות.',p:'דמיון מודרך, דפי כתיבה ויצירה.',l:[['לפעילות',D('1chcFCIo5dJRjsseKX8tUKBE7dcSFL92j')],['דף לצוות',D('1zJorHUu62hHAnnFECYVo64PrxY-rG18M')]]},
-{n:'עמידה של חסידה',by:'מיה קלינגר־כהן',a:'stork',mm:1,d:'חסידה מחליטה לעמוד על שתי רגליים, וחיות היער מנסות להחזיר אותה לכללים המוכרים.',p:'שיחה על כללים ועל שינוי, ובועות דיבור לחיות.',l:[['לפעילות',D('1LPxqubUkFeNYbme5_X3a58H1xbbDmE6N')]]},
-{n:'הספסל ברחוב ארגמן',by:'קובי מלוק',a:'bench',d:'גלי חושבת שהוריה קצת בודדים, ומתעקשת להציב ספסל ברחוב. מבוסס על מקרה אמיתי.',p:'שיחה על שכנות, ומפה מאוירת של "הרחוב שלנו".',l:[['לפעילות',D('1nAEfSXoj_pKvnfSsPTpJZ-gi6Vu1fcP3')]]},
-{n:'מרסי וחידת הספינקס',by:"ג'ו סטוד סטנטון",a:'sphinx',d:'אביה של מרסי נעלם במצרים. כדי להציל אותו עליה לפתור את חידת הספינקס ולהתגבר על פחדיה.',p:'שיחה על פחדים, כתיבת חידות ו"כוכב הצפון שלי".',l:[['לפעילות',D('1fKYdhYA7TpnP3omJ9thgS-8lS_sWj1T0')]]},
-{n:'רציתי ללמוד בלט',by:'ליהיא לפיד',a:'balet',d:'ילדה רוצה ללמוד בלט, אבל אימא מציעה כדורסל ואבא מציע נגינה. איך יודעים מה באמת אוהבים?',p:'שיחה על חלומות, פנטומימה של חוגים ודפי עבודה.',l:[['לפעילות',D('1oes-NO07s7HOl-rZUf5Q_rEXVj8JE45u')]]}];
+{n:'בילי בינתיים',u:'איריס ארגמן',a:'billy',mm:1,s:'גיא מוצא כלבה ברחוב, ומביא אותה הביתה. אימא ואבא מתעקשים לחפש לה בית חדש, אבל בינתיים היא נשארת עם המשפחה: אוכלת, משחקת, מתקלחת ואפילו מקבלת שם זמני. אט אט בילי מתרגלת לבית, ואז מגיעה משפחה שרוצה לאמץ אותה. ספר לראשית קריאה, בעקבות סיפור אמיתי.',p:'שיחה על קשר ועל פרידה, ובנק מילים ורגשות.',l:[['לפעילות',D('1MytGbySIG4HPChze9yBCgD432VMSr_RE')]]},
+{n:'היא לא מכשפה!',u:"הדס ליבוביץ'",a:'witch',mm:1,s:'רומי מסרבת לצאת מהבית. היא בטוחה שהשכנה היא מכשפה: יש לה כובע גדול, מקל, ומטאטא ליד הדלת. אחותה הגדולה מצליחה להרגיע אותה, והשתיים הולכות לסבתא. בדרך לים ילד אחר נבהל דווקא מסבתא. סיפור על פחד ממי שלא מכירים ועל שיפוט לפי מראה.',p:'שיחה על דעות קדומות, חיפוש חיות באיורים וספרון שיקויים.',l:[['לפעילות',D('1xfg35JdF4Iren_Q6MkRfrYjbLg6b4dKC')]]},
+{n:'למחשבות שלי יש כנפיים',u:'מגי סמית',a:'wings',mm:1,s:'האורות כבים, אבל המחשבות לא נותנות להירדם. ילדה קטנה שוכבת במיטה, והדאגות מתרוצצות לה בראש. אימא מסבירה לה שמחשבות הן כמו ציפורים: יש כאלה שמתעופפות, ויש כאלה שבונות קן. יחד הן נותנות מקום למחשבות השמחות. סיפור שנותן לילדים כלי מעשי להתמודדות עם פחדי לילה.',p:'דמיון מודרך, דפי כתיבה ויצירה.',l:[['לפעילות',D('1chcFCIo5dJRjsseKX8tUKBE7dcSFL92j')],['דף לצוות',D('1zJorHUu62hHAnnFECYVo64PrxY-rG18M')]]},
+{n:'עמידה של חסידה',u:'מיה קלינגר־כהן',a:'stork',mm:1,s:'מהומה ביער: הגברת חסידה החליטה לעמוד על שתי רגליים, ולא על רגל אחת כמקובל. החיות מתכנסות לאספה, ושולחות את ינשופה, נמר וארנבת לשכנע אותה לחזור בה. האם היא תוותר, או שתוכיח להן ששינוי הוא גם ברכה? סיפור מחורז ומשעשע על כללים, ועל הסיבות לשנות אותם.',p:'שיחה על כללים ועל שינוי, ובועות דיבור לחיות.',l:[['לפעילות',D('1LPxqubUkFeNYbme5_X3a58H1xbbDmE6N')]]},
+{n:'הספסל ברחוב ארגמן',u:'קובי מלוק',a:'bench',s:'לגלי יש המון חברים וחברות, אבל היא חושבת שהוריה קצת בודדים. כשאבא מביא ספסל חדש לחצר, היא מתעקשת להציב אותו דווקא ברחוב, וכך נולד ערב בלתי נשכח. סיפור מחורז על שכנות ועל קשרים בין אנשים, המבוסס על מקרה ועל ספסל אמיתיים.',p:'שיחה על שכנות, ומפה מאוירת של "הרחוב שלנו".',l:[['לפעילות',D('1nAEfSXoj_pKvnfSsPTpJZ-gi6Vu1fcP3')]]},
+{n:'מרסי וחידת הספינקס',u:"ג'ו סטוד סטנטון",a:'sphinx',s:'ארתור, אביה ההרפתקן של מרסי, נעלם במצרים, והיא יוצאת בחשש לחפש אותו. הוא לכוד בתוך הספינקס הגדול, וכדי להיכנס עליה לפתור חידה. האלים המצריים עוזרים לה, אבל את המשימה האחרונה רק היא יכולה לבצע. ספר שני בסדרת מיתולוגיה לראשית קריאה, על התגברות על פחדים.',p:'שיחה על פחדים, כתיבת חידות ו"כוכב הצפון שלי".',l:[['לפעילות',D('1fKYdhYA7TpnP3omJ9thgS-8lS_sWj1T0')]]},
+{n:'רציתי ללמוד בלט',u:'ליהיא לפיד',a:'balet',s:'ילדה רוצה ללמוד בלט, עם בגד גוף ורוד וחצאית טוטו. אימא חושבת שעדיף כדורסל, כי היא גבוהה, ואבא מציע ללמוד לנגן, כי זה הגיל הנכון להתחיל. אז היא מנסה, ומנסה, ומנסה. סיפור על הדרך לגלות מה באמת אוהבים, ועל הקשבה לעצמנו.',p:'שיחה על חלומות, פנטומימה של חוגים ודפי עבודה.',l:[['לפעילות',D('1oes-NO07s7HOl-rZUf5Q_rEXVj8JE45u')]]}];
 // עוד מאתר המשרד: [שם, [[נוסח הקישור, כתובת]]]
 const X=[
 ["מצגת הספרים לכיתות א'–ג'",[['ממלכתי',PDF+'mazeget0103mamlachty2027.pdf'],['ממ"ד',PDF+'mazeget0103mamlachtydati2027.pdf']]],
@@ -54,6 +58,8 @@ if(window.self!==window.top&&!new URLSearchParams(location.search).has('hub')){c
 // דף עצמאי: אותה לשונית. מוטמע: לשונית חדשה.
 const emb=window.self!==window.top||location.protocol==='data:',TG=emb?' target="_blank" rel="noopener"':'';
 E('gov').href=GOV;if(emb){E('gov').target='_blank';E('gov').rel='noopener'}
-E('cs').innerHTML=M.map(m=>`<article class="c"><div class="im"><img src="${IMG[m.a]}" alt="כריכת הספר ${Q(m.n)}">${m.mm?'<span class="mm">גם בממ"ד</span>':''}</div><div class="b"><h3>${m.n}</h3><span class="by">${m.by}</span><p>${m.d}</p><p><b>בפעילות:</b> ${m.p}</p><div class="bt">${m.l.map(l=>`<a href="${l[1]}"${TG} aria-label="${l[0]}: ${Q(m.n)}">${l[0]}</a>`).join('')}</div></div></article>`).join('');
+E('cs').innerHTML=M.map((m,i)=>`<article class="c"><div class="im"><img src="${IMG[m.a]}" alt="כריכת הספר ${Q(m.n)}"></div><div class="b"><h3>${m.n}</h3><div class="by"><span>${m.u}</span>${m.mm?'<span class="mm">גם בממ"ד</span>':''}</div><p><b>בפעילות:</b> ${m.p}</p><div class="bt${m.l.length>1?' b3':''}">${m.l.map(l=>`<a href="${l[1]}"${TG} aria-label="${l[0]}: ${Q(m.n)}">${l[0]}</a>`).join('')}<button type="button" data-s="${i}" aria-haspopup="dialog" aria-label="תקציר: ${Q(m.n)}">תקציר</button></div></div></article>`).join('');
 E('x').innerHTML='<h2>עוד מאתר המשרד</h2>'+X.map(x=>`<div>${x[0]}:${x[1].map(l=>`<a href="${l[1]}"${TG} aria-label="${Q(x[0]+' – '+l[0])}">${l[0]}</a>`).join(' ')}</div>`).join('');
+// תקציר: חלונית שנפתחת בגובה הכרטיס שנלחץ, כדי שתהיה על המסך גם במסגרת גבוהה בתוך האתר.
+{const d=E('sm');document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){const m=M[+b.dataset.s];d.querySelector('h2').textContent=m.n;d.querySelector('.au').textContent=m.u;d.querySelector('.tx').textContent=m.s;d.scrollTop=0;const y=b.closest('.c').getBoundingClientRect().top;d.showModal();d.style.top=Math.max(8,Math.min(y+16,innerHeight-d.offsetHeight-8))+'px'}else if(e.target===d||e.target.id==='sx')d.close()})}
 </script></body></html>
