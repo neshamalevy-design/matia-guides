@@ -27,7 +27,7 @@ h2{font-size:19px;line-height:1.2;margin:5px 0 2px}.b p{margin:0 0 10px;font-siz
 .w{grid-column:span 3;flex-direction:row}.w .im{width:46%;height:auto;flex:none;display:flex;align-items:center}.w .im svg{height:auto}
 @media(max-width:1000px){#tp{grid-template-columns:repeat(5,minmax(0,1fr))}#cs{grid-template-columns:repeat(3,1fr)}#tp b{font-size:16px}}
 @media(max-width:760px){main{padding:14px 12px}h1{font-size:26px}#gr{gap:6px}#gr button{padding:4px 11px;font-size:17px}#tp{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#tp svg,#tp img{width:76px;height:43px}#tp b{font-size:15px}#cs{grid-template-columns:repeat(2,1fr);gap:10px}.im{height:96px}h2{font-size:17px}.b{padding:8px 10px 10px}.w{grid-column:1/-1;flex-direction:column}.w .im{width:100%}}
-#bk{font-weight:700;font-size:17px;padding:5px 15px;border-radius:12px;border:2px solid #26353b;background:#fff;color:#26353b;text-decoration:none;white-space:nowrap}#bk:hover{background:#26353b;color:#fff}
+#bk2{display:inline-block;margin-top:18px}#bk,#bk2{font-weight:700;font-size:17px;padding:5px 15px;border-radius:12px;border:2px solid #26353b;background:#fff;color:#26353b;text-decoration:none;white-space:nowrap}#bk:hover,#bk2:hover{background:#26353b;color:#fff}
 </style></head><body><main>
 <header><a id="bk" href="../language-hub/">→ חזרה לחינוך לשוני</a><h1>הפוגה עם שיר</h1><div id="gr" role="group" aria-label="בחירת כיתה"></div></header>
 <div id="tp" role="group" aria-label="בחירת נושא"></div><div id="cs" aria-live="polite"></div><footer id="cr"></footer></main>
@@ -145,6 +145,8 @@ let g=0,t=0;
 // דף עצמאי: אותה לשונית. מוטמע בתוך אתר: לשונית חדשה, כי אתרים חוסמים פתיחה בתוך מסגרת.
 // חזרה: מתוך דף הכפתורים (?hub) או כדף עצמאי - באותו מקום. מוטמע בעמוד משלו באתר - לשונית חדשה, כי אתרים חוסמים מעבר מתוך מסגרת.
 if(window.self!==window.top&&!new URLSearchParams(location.search).has('hub')){const b=document.getElementById('bk');b.href='https://sites.google.com/gtzfonet.org/matyatverya/home/%D7%91%D7%99%D7%A1-%D7%A9%D7%99%D7%9C%D7%95%D7%91-%D7%A1%D7%9C%D7%99%D7%9D-%D7%95%D7%9B%D7%99%D7%AA%D7%95%D7%AA/%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%9C%D7%A9%D7%95%D7%A0%D7%99';b.target='_blank';b.rel='noopener'}
+// אותו כפתור גם בתחתית: מי שגלל למטה בדף הכפתורים נוחת באמצע הדף, כשהכפתור העליון מחוץ למסך.
+{const b=document.getElementById('bk').cloneNode(true);b.id='bk2';document.querySelector('main').append(b)}
 const TG=window.self===window.top&&location.protocol!=='data:'?'':' target="_blank" rel="noopener"';
 const ok=m=>!g||(m.x?m.x.some(s=>g>=s[1]&&g<=s[2]):g>=m.g[0]&&g<=m.g[1]);
 function draw(){const has=T.map((_,i)=>M.some(m=>m.t===i&&ok(m)));if(!has[t])t=has.indexOf(true);const c=C[t%C.length];

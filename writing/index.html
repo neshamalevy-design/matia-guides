@@ -27,7 +27,7 @@ h2{font-size:19px;line-height:1.2;margin:5px 0 2px}.b p{margin:0 0 10px;font-siz
 .b .nt{background:var(--l);border-radius:9px;padding:5px 9px;font-size:14.5px;color:#26353b;width:100%}
 .ac{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}.b .ac a{margin:0}.b .ac .so{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
 .b .ac small{font-size:14px;color:#4b5b61}
-#bk{font-weight:700;font-size:17px;padding:5px 15px;border-radius:12px;border:2px solid #26353b;background:#fff;color:#26353b;text-decoration:none;white-space:nowrap}#bk:hover{background:#26353b;color:#fff}
+#bk2{display:inline-block;margin-top:18px}#bk,#bk2{font-weight:700;font-size:17px;padding:5px 15px;border-radius:12px;border:2px solid #26353b;background:#fff;color:#26353b;text-decoration:none;white-space:nowrap}#bk:hover,#bk2:hover{background:#26353b;color:#fff}
 </style></head><body><main>
 <header><a id="bk" href="../language-hub/">→ חזרה לחינוך לשוני</a><h1>כתיבה</h1><div id="gr" role="group" aria-label="בחירת סוג כתיבה"></div></header>
 <div id="tp" role="group" aria-label="בחירת חודש או נושא"></div><div id="cs" aria-live="polite"></div>
@@ -183,6 +183,8 @@ let g=0,t=0;
 // דף עצמאי: אותה לשונית. מוטמע בתוך אתר: לשונית חדשה, כי אתרים חוסמים פתיחה בתוך מסגרת.
 // חזרה: מתוך דף הכפתורים (?hub) או כדף עצמאי - באותו מקום. מוטמע בעמוד משלו באתר - לשונית חדשה, כי אתרים חוסמים מעבר מתוך מסגרת.
 if(window.self!==window.top&&!new URLSearchParams(location.search).has('hub')){const b=document.getElementById('bk');b.href='https://sites.google.com/gtzfonet.org/matyatverya/home/%D7%91%D7%99%D7%A1-%D7%A9%D7%99%D7%9C%D7%95%D7%91-%D7%A1%D7%9C%D7%99%D7%9D-%D7%95%D7%9B%D7%99%D7%AA%D7%95%D7%AA/%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%9C%D7%A9%D7%95%D7%A0%D7%99';b.target='_blank';b.rel='noopener'}
+// אותו כפתור גם בתחתית: מי שגלל למטה בדף הכפתורים נוחת באמצע הדף, כשהכפתור העליון מחוץ למסך.
+{const b=document.getElementById('bk').cloneNode(true);b.id='bk2';document.querySelector('main').append(b)}
 const TG=window.self===window.top&&location.protocol!=='data:'?'':' target="_blank" rel="noopener"';
 const ok=m=>!g||m.k===g;
 function draw(){const has=F.map((_,i)=>M.some(m=>m.t===i&&ok(m)));if(!has[t])t=has.indexOf(true);const c=C[t%C.length];
