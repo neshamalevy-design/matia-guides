@@ -25,10 +25,17 @@ h2{font-size:19px;line-height:1.2;margin:5px 0 2px}.b p{margin:0 0 10px;font-siz
 .ac{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}.b .ac a{margin:0}
 .b .ac small{font-size:14px;color:#4b5b61;width:100%}
 #bk2{display:inline-block;margin-top:18px}#bk,#bk2{font-weight:700;font-size:17px;padding:5px 15px;border-radius:12px;border:2px solid #26353b;background:#fff;color:#26353b;text-decoration:none;white-space:nowrap}#bk:hover,#bk2:hover{background:#26353b;color:#fff}
+/* כפתור "תקציר" וחלונית */
+.b .au{margin:0 0 9px;font-size:16px;font-weight:600;color:#26353b}.sr{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sb{background:#fff;color:var(--c);border:2px solid var(--c);font-weight:700;border-radius:9px;padding:2px 14px}.sb:hover{background:var(--l)}
+#sm{position:fixed;margin:0 auto;width:min(540px,calc(100% - 24px));max-height:calc(100% - 16px);overflow:auto;border:0;border-top:7px solid var(--c);border-radius:16px;padding:18px 24px 24px;background:#fff;color:#26353b;box-shadow:0 12px 44px #26353b66}
+#sm::backdrop{background:#26353b80}#sm h2{font-size:24px;margin:0;padding-inline-end:46px}#sm .au{margin:3px 0 12px;font-size:17px;font-weight:600}#sm .tx{margin:0;font-size:20px;line-height:1.6}
+#sx{float:inline-end;width:40px;height:40px;border-radius:50%;border:0;background:var(--l);color:#26353b;font-size:19px;font-weight:700;line-height:1}
 </style></head><body><main>
 <header><a id="bk" href="../language-hub/">→ חזרה לחינוך לשוני</a><h1>שבוע השפה העברית</h1></header>
 <div id="tp" role="group" aria-label="בחירת סוג חומר"></div><div id="cs" aria-live="polite"></div>
 <footer>יחידות ההוראה: מחוז צפון, משרד החינוך. שמות המכינות בכל כרטיס.<br>כריכת הספר "הסיפור של אליעזר בן יהודה": תמי שם־טוב, איורים: רוני פחימה.<br>תצלומים (נחתכו): לאה גולדברג – <a href="https://commons.wikimedia.org/wiki/File:Leah_Goldberg_1946_b.jpeg" target="_blank" rel="noopener">אנה ריבקין־בריק</a>, 1946, נחלת הכלל · אליעזר בן יהודה – <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Eliezer_Ben-Yehuda_(cropped).jpg" target="_blank" rel="noopener">יעקב בן־דב</a>, נחלת הכלל. מתוך ויקישיתוף.</footer></main>
+<dialog id="sm" aria-labelledby="smt"><button id="sx" type="button" aria-label="סגירה">✕</button><h2 id="smt"></h2><p class="au"></p><p class="tx"></p></dialog>
 <script>
 // איורי SVG מקוריים לכרטיסים. לוח ציור 320x180.
 const bg=c=>`<rect width="320" height="180" fill="${c}"/>`;
@@ -63,7 +70,7 @@ const M=[
 {t:1,k:'משחק קלפים',n:'מילים בעברית עם משמעות הפוכה',a:'opposite',d:'משחק קבוצתי בכרטיסים מאוירים, להעשרת אוצר המילים ולהבחנה בין מילים מנוגדות. גוזרים, מערבבים ומחפשים את המילה הנגדית.',b:'ליאת אלקובי',l:D('1sd2CBquMfQzwJQwxvPwbHukswb2S8-VF')},
 {t:1,k:'כתיבה יוצרת',n:'סיפור מהשורש',a:'root',d:'כל תלמיד מקבל שורש, וכותב סיפור קצר עם כמה שיותר מילים מאותו שורש. להבנת שורשים ומשפחות מילים ולהרחבת אוצר המילים.',b:'ליאת אלקובי',l:D('1v-1fMgUxnFCwZFcecJiDATwYus0LLjhj')},
 {t:1,k:'קומיקס',n:'עלילות המילים העבריות',a:'comic',d:'כתיבה בדפי קומיקס, לבד או בזוג, סביב מילים עבריות שכמעט לא שומעים ביומיום, כמו אפיפית ומרקוע. הבנת הנקרא ואוצר מילים בהומור.',b:'ליאת אלקובי',l:D('1z4_fCvcDUHY6HZlnj0MV0asJjEV4CiX1')},
-{t:2,k:"כיתות ג'–ד'",n:'הסיפור של אליעזר בן יהודה',a:'@cover',d:'פעילויות בעקבות ספרם של תמי שם־טוב ורוני פחימה: שיח קוראים, עצירות בזמן הקריאה, משחק זיכרון והמצאת מילים.',b:'איריס גלעד, לימור בניטה ואלינור נחום',l:D('13u9E4Y1UpyJCPM7BBRQPCkQ33pREz0kT')},
+{t:2,k:"כיתות ג'–ד'",n:'הסיפור של אליעזר בן יהודה',a:'@cover',u:'תמי שם־טוב, איורים: רוני פחימה',s:'סיפור חייו של אליעזר בן יהודה, מהילד שהתאהב בעברית ועד האיש שנאבק להפוך אותה לשפה מדוברת. הסיפור מתחיל בילדותו, עובר דרך פריז ומגיע לארץ ישראל, שם הוא ממציא מילים חדשות ומתעקש על חלום שנראה אז בלתי אפשרי.',d:'פעילויות בעקבות הספר: שיח קוראים, עצירות בזמן הקריאה, משחק זיכרון והמצאת מילים.',b:'איריס גלעד, לימור בניטה ואלינור נחום',l:D('13u9E4Y1UpyJCPM7BBRQPCkQ33pREz0kT')},
 {t:2,k:'אוגדן לספרייה',n:'בין השורות והמילים',a:'shelf',d:'22 ספרים על מילים, אותיות ועברית, רבים מהם עם קישור לפעילות. ובהמשך: פינות בספרייה, שוק "קרא־תן", סימניות ושירים.',b:'צוות מדריכות ספריות בתי הספר',l:D('1jiMaNUGp_LcnEsb8kaoA0GZMmaJV_jny')},
 {t:2,k:"כיתות ג'–ד'",n:'השיר "אליעזר בן יהודה"',a:'@benyehuda',d:'פעילות סביב שירו של ירון לונדון, מתוך "הפוגה עם שיר".',l:'https://www.canva.com/design/DAGtEzY2-C0/8ANzyMKchiPu4ziJshI7uQ/view',x:'לפעילות'}];
 
@@ -80,8 +87,10 @@ const TG=window.self===window.top&&location.protocol!=='data:'?'':' target="_bla
 function draw(){const c=C[t],L=M.filter(m=>m.t===t);
 E('tp').innerHTML=T.map((x,i)=>`<button data-t="${i}" aria-pressed="${i===t}" style="--c:${C[i][0]}">${pic(x[2])}<span><b>${x[0]}</b><small>${x[1]}</small></span></button>`).join('');
 E('cs').style.cssText=`--c:${c[0]};--l:${c[1]};--n:${L.length}`;
-E('cs').innerHTML=L.map(m=>`<article class="c"><div class="im">${pic(m.a)}</div><div class="b"><span class="k">${m.k}</span><h2>${m.n}</h2><p>${m.d}</p><div class="ac">${m.b?`<small>${m.b}</small>`:''}<a href="${m.l}"${TG} aria-label="${m.x||'לקובץ'}: ${m.n.replace(/"/g,'&quot;')}">${m.x||'לקובץ'}</a></div></div></article>`).join('');
+E('cs').innerHTML=L.map(m=>`<article class="c"><div class="im">${pic(m.a)}</div><div class="b"><span class="k">${m.k}</span><h2>${m.n}</h2>${m.u?`<p class="au">${m.u}</p>`:''}<p>${m.d}</p><div class="ac">${m.b?`<small>${m.b}</small>`:''}<a href="${m.l}"${TG} aria-label="${m.x||'לקובץ'}: ${m.n.replace(/"/g,'&quot;')}">${m.x||'לקובץ'}</a>${m.s?`<button class="sb" type="button" data-s="${M.indexOf(m)}" aria-haspopup="dialog" aria-label="תקציר: ${m.n.replace(/"/g,'&quot;')}">תקציר</button>`:''}</div></div></article>`).join('');
 try{history.replaceState(null,'','#'+t)}catch(e){}}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=+b.dataset.t;draw();document.querySelector(`[data-t="${t}"]`).focus()});
+// תקציר: חלונית שנפתחת בגובה הכרטיס שנלחץ, כדי שתהיה על המסך גם במסגרת גבוהה בתוך האתר.
+{const d=E('sm');document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){const m=M[+b.dataset.s];d.querySelector('h2').textContent=m.n;d.querySelector('.au').textContent=m.u;d.querySelector('.tx').textContent=m.s;d.style.cssText=E('cs').style.cssText;const y=b.closest('.c').getBoundingClientRect().top;d.showModal();d.style.top=Math.max(8,Math.min(y+16,innerHeight-d.offsetHeight-8))+'px'}else if(e.target===d||e.target.id==='sx')d.close()})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-g]');if(!b)return;t=+b.dataset.t;draw();document.querySelector(`[data-t="${t}"]`).focus()});
 const h=location.hash.match(/^#(\d+)$/);if(h&&T[+h[1]])t=+h[1];draw();
 </script></body></html>

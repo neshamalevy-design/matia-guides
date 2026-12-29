@@ -30,9 +30,16 @@ h2{font-size:19px;line-height:1.2;margin:5px 0 2px}.b p{margin:0 0 10px;font-siz
 @media(max-width:1000px){#tp{grid-template-columns:repeat(3,minmax(0,1fr))}#cs{grid-template-columns:repeat(2,minmax(0,1fr))}#tp b{font-size:16px}}
 @media(max-width:760px){main{padding:14px 12px}h1{font-size:26px}#gr{gap:6px}#gr button{padding:4px 11px;font-size:17px}#tp{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#tp svg,#tp img{width:76px;height:43px}#tp b{font-size:15px}#cs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#cs.ls{grid-template-columns:minmax(0,1fr)}.bk .im{height:150px}h2{font-size:17px}.b{padding:8px 10px 10px}}
 #bk2{display:inline-block;margin-top:18px}#bk,#bk2{font-weight:700;font-size:17px;padding:5px 15px;border-radius:12px;border:2px solid #26353b;background:#fff;color:#26353b;text-decoration:none;white-space:nowrap}#bk:hover,#bk2:hover{background:#26353b;color:#fff}
+/* כפתור "תקציר" וחלונית */
+.b .au{margin:0 0 9px;font-size:16px;font-weight:600;color:#26353b}.sr{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sb{background:#fff;color:var(--c);border:2px solid var(--c);font-weight:700;border-radius:9px;padding:2px 14px}.sb:hover{background:var(--l)}
+#sm{position:fixed;margin:0 auto;width:min(540px,calc(100% - 24px));max-height:calc(100% - 16px);overflow:auto;border:0;border-top:7px solid var(--c);border-radius:16px;padding:18px 24px 24px;background:#fff;color:#26353b;box-shadow:0 12px 44px #26353b66}
+#sm::backdrop{background:#26353b80}#sm h2{font-size:24px;margin:0;padding-inline-end:46px}#sm .au{margin:3px 0 12px;font-size:17px;font-weight:600}#sm .tx{margin:0;font-size:20px;line-height:1.6}
+#sx{float:inline-end;width:40px;height:40px;border-radius:50%;border:0;background:var(--l);color:#26353b;font-size:19px;font-weight:700;line-height:1}
 </style></head><body><main>
 <header><a id="bk" href="../language-hub/">→ חזרה לחינוך לשוני</a><div><h1>יום זכויות הילד</h1><p id="sub">שבוע זכויות הילד והילדה הבין־לאומי, 20 בנובמבר · "אני תמיד נשאר אני" / דתיה בן־דור</p></div><div id="gr" role="group" aria-label="בחירת כיתה"></div></header>
 <div id="tp" role="group" aria-label="בחירת נושא"></div><div id="cs" aria-live="polite"></div><footer id="cr"></footer></main>
+<dialog id="sm" aria-labelledby="smt"><button id="sx" type="button" aria-label="סגירה">✕</button><h2 id="smt"></h2><p class="au"></p><p class="tx"></p></dialog>
 <script>
 // איורי SVG מקוריים לכרטיסים. לוח ציור 320x180.
 const P=(x,y,c,k='#e8b48c',h='#4a2f22',s=1,x2='')=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-6 40v18M6 40v18" stroke="#35424a" stroke-width="6" stroke-linecap="round"/><path d="M-16 44Q-16 13 0 13Q16 13 16 44Z" fill="${c}"/>${x2}<circle r="13" fill="${k}"/><path d="M-13.5 1A13.5 13.5 0 0 1 13.5 1Q4-6-13.5 1Z" fill="${h}"/><circle cx="-4.5" cy="3" r="1.6" fill="#2a2320"/><circle cx="4.5" cy="3" r="1.6" fill="#2a2320"/><path d="M-4 7Q0 11 4 7" fill="none" stroke="#2a2320" stroke-width="1.6" stroke-linecap="round"/></g>`;
@@ -86,6 +93,7 @@ herd:bg('#fdebcf')+sun(268,38,15)+hill(134,'#c9d27f')+[[62,130],[122,146],[232,1
 };
 
 // t=נושא, k=סוג, n=שם, a=איור או @כריכה, g=[מכיתה,עד כיתה] (בלי g = לא צוינה כיתה, מופיע תמיד), d=תיאור, l=קישור, b=מילה על הכפתור
+// u=סופר/ת (שורה נפרדת), s=תקציר (נפתח בחלונית)
 // p=1 התמונה היא תצלום של הסופרת (מתיקיית photos), ולא כריכה
 // x=רשימת טקסטים בכרטיס אחד: [שם, פרטים, קישור, הזכות]
 const Y='https://www.youtube.com/watch?v=',L='https://lo.cet.ac.il/player/?document=',
@@ -99,15 +107,15 @@ const M=[
 {t:0,k:'סרטון',n:'בזכותך ילד',a:'@shlomit',p:1,d:'עם הסופרת שלומית כהן אסיף.',l:Y+'bB7BdRfJViw',b:'לצפייה'},
 {t:0,k:'סרטון',n:'זה הסוד שלי',a:'@zohar',p:1,d:'עם הסופרת זוהר אביב.',l:Y+'ZK93p31heVM',b:'לצפייה'},
 {t:0,k:'סרטון',n:'אין יותר ואין פחות',a:'@smadar',p:1,d:'עם הסופרת סמדר שיר.',l:Y+'xSJq0MVNkys',b:'לצפייה'},
-{t:1,k:'ספר',n:'מרק דלעת',a:'@soup',g:[1,3],d:'הלן קופר. חתול, סנאי וברווז מבשלים יחד מרק דלעת בכל יום, ולכל אחד תפקיד קבוע. כשהברווז מבקש לבחוש במקום הסנאי פורץ ריב, והוא עוזב את הבית. סיפור על חברות, על שיתוף ועל מקום לכל אחד.'},
-{t:1,k:'ספר',n:"אני מתגעגעת לאופיר ג'",a:'@ofir',g:[1,3],d:'אולנה סניהורה, ציורים: ליאן פרנזון. ספרית פועלים. ילדה מתיידדת בקיץ עם השכן החדש. כשמתחילים הלימודים והילדים צוחקים עליו, היא מתרחקת ממנו, ואז מבינה כמה פגעה בו וכמה הוא חסר לה.'},
-{t:1,k:'ספר',n:'הארנב הקשיב',a:'@rabbit',g:[1,3],d:'קורי דורפלד. מגדל קוביות מושקע מתמוטט, וכל חיה מציעה פתרון אחר: לדבר, לכעוס, לבנות מחדש. רק הארנב מתיישב קרוב ומקשיב. סיפור על אמפתיה ועל הקשבה כדרך לעזור.'},
-{t:2,k:'ספר',n:'משפחה וחצי: סיפורו של תום',a:'@half',d:'גלילה רון־פדר־עמית. תום לא מקובל בשכבה, ובטוח ששני אחים חדשים במשפחה יפתרו לו את הבעיות. במציאות הכול מסתבך, והוא שוקע בשקרים. מתוך סדרה בעקבות תוכנית הטלוויזיה.'},
-{t:2,k:'ספר',n:'לידיה מלכת ארץ ישראל',a:'@lydia',d:'אורי אורלב. לידיה בת העשר גדלה ברומניה בתקופת מלחמת העולם השנייה, מתמודדת עם גירושי הוריה ומגיעה בלי אמה לקיבוץ בארץ ישראל. ילדה עצמאית ובעלת דמיון, שעומדת על שלה.'},
-{t:2,k:'ספר',n:'מלאלה יוספזאי',a:'@malala',d:'איסבל סנצ׳ס וגארה, מתוך הסדרה "קטנות גדולות". כשהטליבאן אוסר על בנות באזור שלה בפקיסטן ללכת לבית הספר, מלאלה מדברת על כך באומץ בטלוויזיה, והופכת לפעילה למען זכותם של ילדים ללמוד.'},
-{t:2,k:'ספר',n:'כמו דג במים',a:'@fish',d:'אילן לזרוביץ. באגם ענק חיים דגים מכל הסוגים: כאלה ששוחים עם הזרם וכאלה ששוחים אחרת, לבד או בקבוצה. בסוף נשאל הקורא איזה דג הוא. פתח לשיחה על זהות ועל שונות.'},
-{t:2,k:'ספר',n:'הילדה שלא ויתרה',a:'@golda',d:'גלילה רון־פדר־עמית. סיפור חייה של גולדה מאיר: התמדה, עמידה על עקרונות, וזכותם של ילדים להיאבק על מקומם ועל מה שחשוב להם.'},
-{t:2,k:'ספר',n:'פלא',a:'@wonder',d:"ר\"ג' פלאסיו. אוגוסט, ילד שנולד עם עיוות בפניו, נכנס לראשונה לכיתה ה'. פותח שיח על הזכות לכבוד, מניעת בריונות והכלה חברתית."},
+{t:1,k:'ספר',n:'מרק דלעת',a:'@soup',g:[1,3],u:'הלן קופר',s:'חתול, סנאי וברווז מבשלים יחד מרק דלעת בכל יום, ולכל אחד תפקיד קבוע. כשהברווז מבקש לבחוש במקום הסנאי פורץ ריב, והוא עוזב את הבית. סיפור על חברות, על שיתוף ועל מקום לכל אחד.'},
+{t:1,k:'ספר',n:"אני מתגעגעת לאופיר ג'",a:'@ofir',g:[1,3],u:'אולנה סניהורה, ציורים: ליאן פרנזון. ספרית פועלים',s:'ילדה מתיידדת בקיץ עם השכן החדש. כשמתחילים הלימודים והילדים צוחקים עליו, היא מתרחקת ממנו, ואז מבינה כמה פגעה בו וכמה הוא חסר לה.'},
+{t:1,k:'ספר',n:'הארנב הקשיב',a:'@rabbit',g:[1,3],u:'קורי דורפלד',s:'מגדל קוביות מושקע מתמוטט, וכל חיה מציעה פתרון אחר: לדבר, לכעוס, לבנות מחדש. רק הארנב מתיישב קרוב ומקשיב. סיפור על אמפתיה ועל הקשבה כדרך לעזור.'},
+{t:2,k:'ספר',n:'משפחה וחצי: סיפורו של תום',a:'@half',u:'גלילה רון־פדר־עמית',s:'תום לא מקובל בשכבה, ובטוח ששני אחים חדשים במשפחה יפתרו לו את הבעיות. במציאות הכול מסתבך, והוא שוקע בשקרים. מתוך סדרה בעקבות תוכנית הטלוויזיה.'},
+{t:2,k:'ספר',n:'לידיה מלכת ארץ ישראל',a:'@lydia',u:'אורי אורלב',s:'לידיה בת העשר גדלה ברומניה בתקופת מלחמת העולם השנייה, מתמודדת עם גירושי הוריה ומגיעה בלי אמה לקיבוץ בארץ ישראל. ילדה עצמאית ובעלת דמיון, שעומדת על שלה.'},
+{t:2,k:'ספר',n:'מלאלה יוספזאי',a:'@malala',u:'איסבל סנצ׳ס וגארה, מתוך הסדרה "קטנות גדולות"',s:'כשהטליבאן אוסר על בנות באזור שלה בפקיסטן ללכת לבית הספר, מלאלה מדברת על כך באומץ בטלוויזיה, והופכת לפעילה למען זכותם של ילדים ללמוד.'},
+{t:2,k:'ספר',n:'כמו דג במים',a:'@fish',u:'אילן לזרוביץ',s:'באגם ענק חיים דגים מכל הסוגים: כאלה ששוחים עם הזרם וכאלה ששוחים אחרת, לבד או בקבוצה. בסוף נשאל הקורא איזה דג הוא. פתח לשיחה על זהות ועל שונות.'},
+{t:2,k:'ספר',n:'הילדה שלא ויתרה',a:'@golda',u:'גלילה רון־פדר־עמית',s:'סיפור חייה של גולדה מאיר: התמדה, עמידה על עקרונות, וזכותם של ילדים להיאבק על מקומם ועל מה שחשוב להם.'},
+{t:2,k:'ספר',n:'פלא',a:'@wonder',u:"ר\"ג' פלאסיו",s:"אוגוסט, ילד שנולד עם עיוות בפניו, נכנס לראשונה לכיתה ה'. פותח שיח על הזכות לכבוד, מניעת בריונות והכלה חברתית."},
 {t:3,k:'סרטון',n:'23 דקות על אמנת זכויות הילד',a:'charter',d:'משרד החינוך.',l:Y+'hQukjba4Ndc',b:'לצפייה'},
 {t:3,k:'סרטון',n:'בחדר של חני: זכויות הילד',a:'room',d:'כאן חינוכית.',l:Y+'rBtuaRfR_5c',b:'לצפייה'},
 {t:3,k:'סרטון',n:'הזכות לביטוי עצמי',a:'express',d:'משרד החינוך.',l:Y+'nsUvW35DwvE',b:'לצפייה'},
@@ -165,9 +173,11 @@ const v=M.filter(m=>m.t===t&&ok(m)),ls=t===5,bk=t===1||t===2;
 E('cs').className=(ls?'ls':bk?'bk':'')+(ls&&v.length===1?' one':'');
 E('cs').style.cssText=`--c:${c[0]};--l:${c[1]};--n:${ls?Math.min(3,v.length):bk?3:Math.max(4,v.length)}`;
 E('cs').innerHTML=v.map(m=>m.x?`<article class="c"><div class="hd"><div class="im">${pic(m.a)}</div><h2>כיתה ${R(...m.g)}</h2></div><div class="b"><ul>${m.x.map(s=>`<li><span><strong>${s[0]}</strong><small>${s[1]}</small>${s[3]?`<span class="k">${s[3]}</span>`:''}</span><a href="${H(s[2])}"${TG} aria-label="לקישור: ${s[0].replace(/"/g,'&quot;')}">לקישור</a></li>`).join('')}</ul></div></article>`
-:`<article class="c"><div class="im${m.p?' ph':''}">${m.p?pic(m.a,'',m.d.replace(/^עם |\.$/g,'')):pic(m.a,m.n)}</div><div class="b"><div class="tg"><span>${m.k}</span>${m.g?`<span class="k">${m.g[0]===m.g[1]?'כיתה':'כיתות'} ${R(...m.g)}</span>`:''}</div><h2>${m.n}</h2><p>${m.d}</p>${m.l?`<a href="${H(m.l)}"${TG} aria-label="${m.b}: ${m.n}">${m.b}</a>`:''}</div></article>`).join('');
+:`<article class="c"><div class="im${m.p?' ph':''}">${m.p?pic(m.a,'',m.d.replace(/^עם |\.$/g,'')):pic(m.a,m.n)}</div><div class="b"><div class="tg"><span>${m.k}</span>${m.g?`<span class="k">${m.g[0]===m.g[1]?'כיתה':'כיתות'} ${R(...m.g)}</span>`:''}</div><h2>${m.n}</h2>${m.u?`<p class="au">${m.u}</p>`:''}${m.d?`<p>${m.d}</p>`:''}${m.s?`<div class="sr">${m.s?`<button class="sb" type="button" data-s="${M.indexOf(m)}" aria-haspopup="dialog" aria-label="תקציר: ${m.n.replace(/"/g,'&quot;')}">תקציר</button>`:''}</div>`:''}${m.l?`<a href="${H(m.l)}"${TG} aria-label="${m.b}: ${m.n}">${m.b}</a>`:''}</div></article>`).join('');
 E('cr').innerHTML=t?'':'תצלומים (נחתכו): '+PH.map(p=>`${p[0]} – <a href="${p[2]}" target="_blank" rel="noopener">${p[1]}</a>, <a href="${p[4]}" target="_blank" rel="noopener">${p[3]}</a>`).join(' · ')+'. מתוך ויקישיתוף.';
 try{history.replaceState(null,'',`#${g}-${t}`)}catch(e){}}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.g!=null?'g':'t',v=b.dataset[k];if(k==='g')g=+v;else t=+v;draw();document.querySelector(`[data-${k}="${v}"]`)?.focus()});
+// תקציר: חלונית שנפתחת בגובה הכרטיס שנלחץ, כדי שתהיה על המסך גם במסגרת גבוהה בתוך האתר.
+{const d=E('sm');document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){const m=M[+b.dataset.s];d.querySelector('h2').textContent=m.n;d.querySelector('.au').textContent=m.u;d.querySelector('.tx').textContent=m.s;d.style.cssText=E('cs').style.cssText;const y=b.closest('.c').getBoundingClientRect().top;d.showModal();d.style.top=Math.max(8,Math.min(y+16,innerHeight-d.offsetHeight-8))+'px'}else if(e.target===d||e.target.id==='sx')d.close()})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-g]');if(!b)return;const k=b.dataset.g!=null?'g':'t',v=b.dataset[k];if(k==='g')g=+v;else t=+v;draw();document.querySelector(`[data-${k}="${v}"]`)?.focus()});
 const h=location.hash.match(/^#([0-6])-(\d+)$/);if(h&&T[+h[2]]){g=+h[1];t=+h[2]}draw();
 </script></body></html>
