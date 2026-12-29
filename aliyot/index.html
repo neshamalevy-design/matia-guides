@@ -24,8 +24,9 @@ h2{font-size:19px;line-height:1.2;margin:1px 0 3px}.b p{margin:0 0 8px;font-size
 @media(max-width:1000px){#tp b{font-size:16px}#tp{gap:9px}}
 @media(max-width:1000px){#cs{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){main{padding:14px 12px}#cs,#tp{grid-template-columns:repeat(2,1fr);gap:10px}#tp svg{width:82px;height:46px}#tp button:last-child:nth-child(odd){grid-column:1/-1}.im{height:104px}.bk .im{height:170px}h1{font-size:26px}#gr button{padding:6px 14px;font-size:17px}h2{font-size:17px}.b{padding:8px 10px 10px}}
+#bk{font-weight:700;font-size:17px;padding:5px 15px;border-radius:12px;border:2px solid #26353b;background:#fff;color:#26353b;text-decoration:none;white-space:nowrap}#bk:hover{background:#26353b;color:#fff}
 </style></head><body><main>
-<header><h1>חומרי הוראה: עליות לארץ ישראל</h1><div id="gr" role="group" aria-label="בחירת כיתה"></div></header>
+<header><a id="bk" href="../language-hub/">→ חזרה לחינוך לשוני</a><h1>חומרי הוראה: עליות לארץ ישראל</h1><div id="gr" role="group" aria-label="בחירת כיתה"></div></header>
 <div id="tp" role="group" aria-label="בחירת נושא"></div><div id="cs" aria-live="polite"></div></main>
 <script>
 // איורי SVG מקוריים לכרטיסים. לוח ציור 320x180.
@@ -97,6 +98,8 @@ const G=["כיתות ב'–ג'","כיתות ד'–ו'"],E=s=>document.getElement
 const pic=(k,n='')=>k[0]==='@'?`<img src="${COV[k.slice(1)]}" alt="כריכת הספר ${n}">`:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[k]}</svg>`;
 let g=0,t=0;
 // דף עצמאי: אותה לשונית, כדי שחץ החזרה של הדפדפן יעבוד. מוטמע בתוך אתר: לשונית חדשה, כי אתרים חוסמים פתיחה בתוך מסגרת. כך גם בתצוגה המקדימה של אפליקציית Claude (data:).
+// חזרה: מתוך דף הכפתורים (?hub) או כדף עצמאי - באותו מקום. מוטמע בעמוד משלו באתר - לשונית חדשה, כי אתרים חוסמים מעבר מתוך מסגרת.
+if(window.self!==window.top&&!new URLSearchParams(location.search).has('hub')){const b=document.getElementById('bk');b.href='https://sites.google.com/gtzfonet.org/matyatverya/home/%D7%91%D7%99%D7%A1-%D7%A9%D7%99%D7%9C%D7%95%D7%91-%D7%A1%D7%9C%D7%99%D7%9D-%D7%95%D7%9B%D7%99%D7%AA%D7%95%D7%AA/%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%9C%D7%A9%D7%95%D7%A0%D7%99';b.target='_blank';b.rel='noopener'}
 const TG=window.self===window.top&&location.protocol!=='data:'?'':' target="_blank" rel="noopener"';
 function draw(){const has=T.map((_,i)=>M.some(m=>m.t===i&&m.r.includes(g)));if(!has[t])t=has.indexOf(true);
 E('gr').innerHTML=G.map((x,i)=>`<button data-g="${i}" aria-pressed="${i===g}">${x}</button>`).join('');

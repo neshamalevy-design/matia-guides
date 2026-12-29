@@ -52,16 +52,17 @@ bengurion:bg('#fdebcf')+sun(262,40,18)+`<path d="M0 128L60 86L120 118L190 78L320
 
 // כל שורה היא כפתור: [שם, שורה קטנה מתחת לשם, איור מתוך art.js, קישור]
 // דף חדש: מוסיפים שורה בקבוצה המתאימה. קישור ריק = הכפתור מוצג עם "בקרוב" ולא לחיץ.
+// דף שלנו ב-matia-guides: קישור מהצורה ../שם/?hub - נפתח באותה מסגרת, עם כפתור חזרה. כל קישור אחר נפתח בלשונית חדשה.
 const G=[
 ["תחומי השפה",[
   ["קריאה","","read","https://sites.google.com/gtzfonet.org/matyatverya/home-%D7%97%D7%A8%D7%91%D7%95%D7%AA-%D7%91%D7%A8%D7%96%D7%9C/%D7%A7%D7%A8%D7%99%D7%90%D7%94-%D7%97%D7%A8%D7%91%D7%95%D7%AA-%D7%91%D7%A8%D7%96%D7%9C"],
-  ["כתיבה","","write","https://sites.google.com/gtzfonet.org/matyatverya/home/%D7%91%D7%99%D7%A1-%D7%A9%D7%99%D7%9C%D7%95%D7%91-%D7%A1%D7%9C%D7%99%D7%9D-%D7%95%D7%9B%D7%99%D7%AA%D7%95%D7%AA/%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%9C%D7%A9%D7%95%D7%A0%D7%99/%D7%9B%D7%AA%D7%99%D7%91%D7%94"],
+  ["כתיבה","","write","../writing/?hub"],
   ["יחידות הוראה","","units","https://sites.google.com/gtzfonet.org/matyatverya/home-%D7%97%D7%A8%D7%91%D7%95%D7%AA-%D7%91%D7%A8%D7%96%D7%9C/%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA-%D7%94%D7%95%D7%A8%D7%90%D7%94-%D7%97%D7%A8%D7%91%D7%95%D7%AA-%D7%91%D7%A8%D7%96%D7%9C"],
   ["פי\"ק – פיתוח יכולות קריאה","ד\"ר רות קאופמן","skills","https://sites.google.com/view/kria-matya/home"]
 ]],
 ["מועדים ונושאים בשנה",[
-  ["הפוגה עם שיר","","song","https://sites.google.com/gtzfonet.org/matyatverya/home/%D7%91%D7%99%D7%A1-%D7%A9%D7%99%D7%9C%D7%95%D7%91-%D7%A1%D7%9C%D7%99%D7%9D-%D7%95%D7%9B%D7%99%D7%AA%D7%95%D7%AA/%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%9C%D7%A9%D7%95%D7%A0%D7%99/%D7%94%D7%A4%D7%95%D7%92%D7%94-%D7%A2%D7%9D-%D7%A9%D7%99%D7%A8"],
-  ["שבוע עליות","","aliyot","https://sites.google.com/gtzfonet.org/matyatverya/home/%D7%91%D7%99%D7%A1-%D7%A9%D7%99%D7%9C%D7%95%D7%91-%D7%A1%D7%9C%D7%99%D7%9D-%D7%95%D7%9B%D7%99%D7%AA%D7%95%D7%AA/%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%9C%D7%A9%D7%95%D7%A0%D7%99/%D7%A9%D7%91%D7%95%D7%A2-%D7%A2%D7%9C%D7%99%D7%95%D7%AA"],
+  ["הפוגה עם שיר","","song","../song-break/?hub"],
+  ["שבוע עליות","","aliyot","../aliyot/?hub"],
   ["יום זכויות הילד","","rights",""],
   ["בן גוריון","","bengurion",""]
 ]],
@@ -72,8 +73,9 @@ const G=[
 ];
 
 const C=['#b4531d','#1f7a6d','#7b4a9c','#2f6ea3','#a33a56','#55752a','#8a5a12'];
-// מוטמע בתוך האתר: לשונית חדשה, כי אתרים חוסמים פתיחה בתוך מסגרת.
+// דף עצמאי: אותה לשונית. מוטמע: דף שלנו באותה מסגרת, דף אחר בלשונית חדשה, כי אתרים חוסמים מעבר מתוך מסגרת.
+const TG=l=>window.self===window.top||l.startsWith('../')?'':' target="_blank" rel="noopener"';
 let i=0;document.getElementById('m').innerHTML=G.map(([n,r])=>`<section><h2>${n}</h2><div class="g">${r.map(([t,u,a,l])=>{
 const c=C[i++%C.length],x=`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[a]}</svg><span><b>${t}</b>${l?u&&`<small>${u}</small>`:'<small>בקרוב</small>'}</span>`;
-return l?`<a class="t" style="--c:${c}" href="${l}" target="_blank" rel="noopener">${x}</a>`:`<div class="t s" style="--c:${c}">${x}</div>`}).join('')}</div></section>`).join('');
+return l?`<a class="t" style="--c:${c}" href="${l}"${TG(l)}>${x}</a>`:`<div class="t s" style="--c:${c}">${x}</div>`}).join('')}</div></section>`).join('');
 </script></body></html>
