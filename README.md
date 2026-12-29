@@ -45,6 +45,7 @@
 | שבוע השפה העברית: 10 חומרים (יחידות הוראה, משחקים, עידוד קריאה), מיועד להטמעה ב-Google Sites. מקור: `trainings/hebrew-week-materials/` בריפו bootcamp. לא מקושר מדף המפתח | `hebrew-week/` |
 | דוד בן גוריון: 16 חומרים (סרטונים ודפי עבודה, ספרי קריאה, ספרי הלימוד), מיועד להטמעה ב-Google Sites. מקור: `trainings/ben-gurion-materials/` בריפו bootcamp. לא מקושר מדף המפתח | `ben-gurion/` |
 | מצעד הספרים: פעילויות ל-7 ספרים לכיתות א'–ג', מיועד להטמעה ב-Google Sites. מקור: `trainings/books-parade-materials/` בריפו bootcamp. לא מקושר מדף המפתח | `books-parade/` |
+| יחידות הוראה בעקבות ספרים, מיועד להטמעה ב-Google Sites. מקור: `trainings/book-units-materials/` בריפו bootcamp. לא מקושר מדף המפתח | `book-units/` |
 | חינוך לשוני: דף כפתורים שמקשר לדפי החינוך הלשוני באתר המתי"א, מיועד להטמעה ב-Google Sites. מקור: `trainings/language-hub/` בריפו bootcamp. לא מקושר מדף המפתח | `language-hub/` |
 
 ## השתלמויות
