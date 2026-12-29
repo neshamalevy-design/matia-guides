@@ -42,6 +42,7 @@
 | חומרי הוראה בנושא עליות: 22 חומרים לכיתות ב'–ו' לפי כיתה ונושא, מיועד להטמעה ב-Google Sites. מקור: `trainings/aliyot-materials/` בריפו bootcamp. לא מקושר מדף המפתח | `aliyot/` |
 | הפוגה עם שיר: פעילויות סביב שירים לפי נושא וכיתה, מיועד להטמעה ב-Google Sites. מקור: `trainings/song-break-materials/` בריפו bootcamp. לא מקושר מדף המפתח | `song-break/` |
 | כתיבה: 48 משימות כתיבה לפי חודש ונושא, עם סינון לפי סוג כתיבה, מיועד להטמעה ב-Google Sites. מקור: `trainings/writing-materials/` בריפו bootcamp. לא מקושר מדף המפתח | `writing/` |
+| חינוך לשוני: דף כפתורים שמקשר לדפי החינוך הלשוני באתר המתי"א, מיועד להטמעה ב-Google Sites. מקור: `trainings/language-hub/` בריפו bootcamp. לא מקושר מדף המפתח | `language-hub/` |
 
 ## השתלמויות
 
