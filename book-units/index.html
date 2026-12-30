@@ -14,21 +14,26 @@ h2{font-size:21px;margin:18px 0 10px;color:var(--c)}
 .b{padding:16px 20px;display:flex;flex-direction:column;flex:1;min-width:0}h3{font-size:25px;line-height:1.2;margin:0}.by{font-weight:600;color:var(--c)}
 .b p{margin:8px 0 0}.b h4{margin:0 0 3px;font-size:17px}.b ul{margin:0;padding:0 20px 0 0}.b li::marker{color:var(--c)}.xx{margin-top:12px}
 .one .tx{display:grid;grid-template-columns:1.1fr 1fr;gap:34px}.one .xx{margin-top:0}
-.w{font-size:15.5px;color:#4b5b61}.bt{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px}.bt a{background:var(--c);color:#fff;text-decoration:none;font-weight:700;border-radius:9px;padding:5px 18px;border:2px solid var(--c)}.bt a+a{background:#fff;color:var(--c)}.bt a:hover{text-decoration:underline}
+.w{font-size:15.5px;color:#4b5b61}.bt{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px}.bt a{background:var(--c);color:#fff;text-decoration:none;font-weight:700;border-radius:9px;padding:5px 18px;border:2px solid var(--c)}.bt a+a,.bt button{background:#fff;color:var(--c)}.bt button{font:inherit;font-weight:700;border-radius:9px;padding:5px 18px;border:2px solid var(--c);cursor:pointer}.bt a:hover,.bt button:hover{text-decoration:underline}
 @media(max-width:1000px){.r{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){main{padding:14px 12px}h1{font-size:26px}.im{width:190px}.one .tx{display:block}.one .xx{margin-top:12px}}
 @media(max-width:520px){.c{flex-direction:column}.im{width:auto}.im img{height:210px;object-fit:contain}.b{padding:13px 15px}}
+#sm{position:fixed;margin:0 auto;width:min(540px,calc(100% - 24px));max-height:calc(100% - 16px);overflow:auto;border:0;border-top:7px solid var(--c);border-radius:16px;padding:18px 24px 24px;background:#fff;color:#26353b;box-shadow:0 12px 44px #26353b66}
+#sm::backdrop{background:#26353b80}#sm h2{font-size:24px;margin:0;padding-inline-end:46px}#sm .au{margin:3px 0 12px;font-size:17px;font-weight:600}#sm .tx{margin:0;font-size:20px;line-height:1.6}
+#sx{float:inline-end;width:40px;height:40px;border-radius:50%;border:0;background:var(--l);color:#26353b;font-size:19px;font-weight:700;line-height:1}
 </style></head><body><main>
 <a id="bk" href="../language-hub/">→ חזרה לחינוך לשוני</a>
 <header><h1>יחידות הוראה בעקבות ספרים</h1><p id="sub">יחידות מוכנות להוראת קריאה וכתיבה סביב ספר אחד</p></header>
 <div id="cs"></div></main>
+<dialog id="sm" aria-labelledby="smt"><button id="sx" type="button" aria-label="סגירה">✕</button><h2 id="smt"></h2><p class="au"></p><p class="tx"></p></dialog>
 <script>
-// יחידה לכל ספר: g=כיתות, n=שם הספר, u=הסופר/ת, il=איורים, a=כריכה (covers), d=הסיפור, x=[מה ביחידה], w=מי הכין, l=[[נוסח הכפתור, קישור]]
+// יחידה לכל ספר: g=כיתות, n=שם הספר, u=הסופר/ת, il=איורים, a=כריכה (covers), d=הסיפור, s=תקציר (חלונית), x=[מה ביחידה], w=מי הכין, l=[[נוסח הכפתור, קישור]]
 // יחידה חדשה: מוסיפים שורה. הכותרת של שכבת הכיתות נוצרת לבד, לפי הסדר ב-G.
 const D=i=>`https://drive.google.com/file/d/${i}/view`;
 const G=["כיתות א'–ב'","כיתות ג'–ד'","כיתות ה'–ו'"];
 const M=[
 {g:0,n:'מרים והים',u:'מיריק שניר',il:'גיל־לי אלון קוריאל',a:'miriam',d:'מרים מעולם לא ראתה את הים. היא יוצאת לחפש אותו, ובדרך פוגשת שלולית, נחל ובריכה, ובכל פעם שואלת אם זה הים.',
+s:'מרים לא יודעת מה זה ים. האם הוא גדול או קטן? שחור או לבן? היא יוצאת לחפש אותו, ובכל מקום של מים שואלת: זה הים? אנשים וילדים שהיא פוגשת עונים לה ומכוונים אותה, עד שהיא מגיעה לחוף. שם היא כבר לא צריכה לשאול. סיפור בחרוזים על סקרנות ועל למידה מתוך שאלות.',
 x:['שיחה ופעילות לפני הקריאה','קריאה דיאלוגית עם חמש נקודות עצירה','דפי כתיבה וסימניות להדפסה','משחקי זיכרון, משחק מסלול ומשחקים מקוונים'],
 w:'לימור בניטה',l:[['ליחידת ההוראה',D('1PszRlxZd_8tAUt8prJ28KYC8mleR2Crl')],['לסיפור המושמע','https://www.youtube.com/watch?v=zm3b48hLwqY']]}];
 
@@ -39,5 +44,7 @@ if(window.self!==window.top&&!new URLSearchParams(location.search).has('hub')){c
 {const b=E('bk').cloneNode(true);b.id='bk2';document.querySelector('main').append(b)}
 // דף עצמאי: אותה לשונית. מוטמע: לשונית חדשה.
 const emb=window.self!==window.top||location.protocol==='data:',TG=emb?' target="_blank" rel="noopener"':'';
-E('cs').innerHTML=G.map((g,i)=>{const v=M.filter(m=>m.g===i);return v.length?`<h2>${g}</h2><div class="r${v.length===1?' one':''}">${v.map(m=>`<article class="c"><div class="im"><img src="${IMG[m.a]}" alt="כריכת הספר ${Q(m.n)}"></div><div class="b"><div class="tx"><div><h3>${m.n}</h3><span class="by">${m.u}${m.il?` · איורים: ${m.il}`:''}</span><p>${m.d}</p><p class="w">כתבה את היחידה: ${m.w}</p></div><div class="xx"><h4>מה ביחידה</h4><ul>${m.x.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><div class="bt">${m.l.map(l=>`<a href="${l[1]}"${TG} aria-label="${l[0]}: ${Q(m.n)}">${l[0]}</a>`).join('')}</div></div></article>`).join('')}</div>`:''}).join('');
+E('cs').innerHTML=G.map((g,i)=>{const v=M.filter(m=>m.g===i);return v.length?`<h2>${g}</h2><div class="r${v.length===1?' one':''}">${v.map(m=>`<article class="c"><div class="im"><img src="${IMG[m.a]}" alt="כריכת הספר ${Q(m.n)}"></div><div class="b"><div class="tx"><div><h3>${m.n}</h3><span class="by">${m.u}${m.il?` · איורים: ${m.il}`:''}</span><p>${m.d}</p><p class="w">כתבה את היחידה: ${m.w}</p></div><div class="xx"><h4>מה ביחידה</h4><ul>${m.x.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><div class="bt">${m.l.map(l=>`<a href="${l[1]}"${TG} aria-label="${l[0]}: ${Q(m.n)}">${l[0]}</a>`).join('')}${m.s?`<button type="button" data-s="${M.indexOf(m)}" aria-haspopup="dialog" aria-label="תקציר: ${Q(m.n)}">תקציר</button>`:''}</div></div></article>`).join('')}</div>`:''}).join('');
+// תקציר: חלונית שנפתחת בגובה הכרטיס שנלחץ, כדי שתהיה על המסך גם במסגרת גבוהה בתוך האתר.
+{const d=E('sm');document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){const m=M[+b.dataset.s];d.querySelector('h2').textContent=m.n;d.querySelector('.au').textContent=m.u;d.querySelector('.tx').textContent=m.s;d.scrollTop=0;const y=b.closest('.c').getBoundingClientRect().top;d.showModal();d.style.top=Math.max(8,Math.min(y+16,innerHeight-d.offsetHeight-8))+'px'}else if(e.target===d||e.target.id==='sx')d.close()})}
 </script></body></html>
